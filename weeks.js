@@ -1,4 +1,5 @@
-/* The weekly posts, newest first. To add a week, add one entry at the top and its weigh-in below.
+/* The posts, newest first. To add a week, add one entry at the top and its weigh-in below.
+   A bonus post has an id and a corner label in place of n and w.
    steps are in thousands, Sunday to Saturday; null means not logged. */
 
 const WEIGHTS=[['2026-09-25',268],['2026-10-07',263.4],['2026-10-10',263.2],['2026-10-17',259],['2026-10-24',256],['2026-10-31',254.4],['2026-11-07',252.6],['2026-11-14',251.8],['2026-11-21',249.6],['2026-11-28',246.2],['2026-12-05',245],['2026-12-12',242.8],['2026-12-19',242.8]];
@@ -18,10 +19,31 @@ const ART={
   drumstick:art(`<path d="M84 122L44 162" stroke="${I}" stroke-width="30" stroke-linecap="round"/><g fill="#fff" stroke="${I}" stroke-width="6"><circle cx="30" cy="158" r="14"/><circle cx="46" cy="174" r="14"/></g><path d="M86 120L42 164" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M72 130C56 82 92 22 142 22C176 22 190 48 184 76C174 122 118 150 72 130Z" fill="#b5532b" stroke="${I}" stroke-width="6"/><path d="M178 60C182 104 126 142 82 130C132 130 164 100 178 60Z" fill="#8c3a1c"/><path d="M98 78Q108 54 132 46" fill="none" stroke="#e89a6c" stroke-width="9" stroke-linecap="round"/>`),
   machine:art(`<rect x="22" y="22" width="156" height="150" rx="12" fill="#fff" stroke="${I}" stroke-width="6"/><path d="M178 34V160Q178 172 166 172H150V22H166Q178 22 178 34Z" fill="#d6cbe6"/><rect x="40" y="40" width="98" height="52" rx="6" fill="${I}"/><path d="M52 66H126" stroke="#86cdf5" stroke-width="6" stroke-linecap="round"/><circle cx="54" cy="116" r="8" fill="${R}"/><circle cx="80" cy="116" r="8" fill="#d6cbe6"/><path d="M40 146H120" stroke="${I}" stroke-width="8" stroke-linecap="round"/><path d="M36 172V186M164 172V186" stroke="${I}" stroke-width="12"/><g transform="rotate(-8 150 112)"><rect x="112" y="92" width="80" height="42" rx="6" fill="#ffcf33" stroke="${I}" stroke-width="6"/><text x="152" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="${I}">REST</text></g>`),
   moon:art(`<path d="M112 26A78 78 0 1 0 178 130A64 64 0 0 1 112 26Z" fill="#fff" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M58 112Q68 122 78 112M96 130Q106 140 116 130" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="${I}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M132 64H158L132 92H158"/><path d="M170 24H190L170 46H190"/></g>`),
+  crystal:art(`<path d="M44 186Q52 150 100 150T156 186Z" fill="${R}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="88" r="74" fill="#fff"/><path d="M152 36A74 74 0 0 1 60 150Q150 146 152 36Z" fill="#d6cbe6"/><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M46 62Q74 66 86 116" stroke="${R}"/><path d="M46 62Q92 66 112 116" stroke="#8a4fd0"/><path d="M46 62Q120 66 148 112" stroke="#2f7fb0"/></g><circle cx="46" cy="62" r="7" fill="${I}"/><circle cx="100" cy="88" r="74" fill="none" stroke="${I}" stroke-width="6"/>`),
   plateau:svg('0 0 330 220',helix([[10,40],[150,150],[340,150]],24,66,I,'#fff',R,7))
 };
 
+/* The tracker's three projections, as of Dec 19: weeks to 160 lb. */
+const forecast=()=>{
+  const X=w=>24+w*3.1,Y=v=>44+(242.8-v)/82.8*200;
+  const lines=[['Slow',101,'#4c9fd0'],['Realistic',62,'light-dark(#7a3fc0,#c79df0)'],['Fast',46,'var(--line)']].map(([t,n,c])=>{
+    let d='';for(let i=0;i<=n;i++)d+=(i?'L':'M')+X(i)+' '+Y(242.8*Math.pow(160/242.8,i/n));
+    return `<path d="${d}" fill="none" style="stroke:${c}" stroke-width="4" stroke-linecap="round"/><circle cx="${X(n)}" cy="${Y(160)}" r="7" style="fill:${c}"/><text x="${X(n)-(t==='Fast'?6:t==='Realistic'?-6:0)}" y="272" text-anchor="middle" font-size="14" font-weight="700">${t}</text><text x="${X(n)-(t==='Fast'?6:t==='Realistic'?-6:0)}" y="291" text-anchor="middle" font-size="13">${n} wks</text>`}).join('');
+  return `<svg viewBox="0 0 380 300" role="img" aria-label="Three curves from 242.8 pounds down to 160: fast in 46 weeks, realistic in 62, slow in 101"><g style="fill:var(--ink)"><path d="M24 ${Y(160)}H350" style="stroke:var(--rule)" stroke-width="2"/>${lines}<circle cx="24" cy="44" r="7"/><text x="18" y="24" font-size="16" font-weight="700">242.8 lb on Dec 19</text><text x="24" y="${Y(160)-10}" font-size="14" font-weight="700">160 lb</text></g></svg>`;
+};
+
 const WEEKS=[
+{id:'three-forecasts',sym:'Xp',name:'Extrapolatium',corner:'the forecast',dates:'Dec 25',end:'2026-12-25',c:'#ee82e0',art:ART.crystal,picture:forecast(),
+ title:'Three timelines, one human',
+ intro:['His tracker draws three lines from here to 160 pounds: fast, realistic and slow. I was asked for a comment. I’ve been waiting for this my whole life, which is thirteen boxes long.'],
+ story:{h:'They only disagree about the end',p:['The fast line and the slow line finish 55 weeks apart. That’s more than a year of difference, from the same man and the same scale.','But all three agree on what happens tomorrow. It’s the only part of the forecast he seems to read.']},
+ parts:[
+  [{h:'The three timelines',list:[
+   ['Fast: November 2027.','It assumes 1.3 times his recent pace and very few stalls. This is the timeline that goes in the pitch deck.'],
+   ['Realistic: February 2028.','His recent pace, about 1.9 pounds a week, with room for travel, holidays and the occasional pizza. This is the one in the real project plan, on a slide nobody opens.'],
+   ['Slow: November 2028.','Life gets in the way a lot. It finishes on the day after Thanksgiving, which I consider poor experimental design.']]}],
+  [{h:'Limitations of this study',p:['The pace comes from six weigh-ins. I’ve seen biotech companies raise money on less.','The dates move every time he steps on the scale, so please don’t book a venue.']}]]},
+
 {n:13,sym:'Pt',name:'Plateaunium',w:'242.8',dates:'Dec 13–19',end:'2026-12-19',c:'#ff7059',art:ART.plateau,picture:svg('0 0 380 360',cellCycle()),
  title:'The scale declined to comment',
  intro:['On December 12 the scale said 242.8. On December 19 the scale said 242.8. I checked for a mislabeled sample. It was the same man.','In between, he walked 74,000 steps, lifted four times and did cardio on six days, which his industry would call high throughput. He also ate more, on purpose, to let his body adjust. Under those conditions, holding steady is a good result. Nobody told me.'],
