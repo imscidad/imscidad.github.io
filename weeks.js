@@ -1,0 +1,112 @@
+/* The weekly posts, newest first. To add a week, add one entry at the top and its weigh-in below.
+   steps are in thousands, Sunday to Saturday; null means not logged. */
+
+const WEIGHTS=[['2026-09-25',268],['2026-10-07',263.4],['2026-10-10',263.2],['2026-10-17',259],['2026-10-24',256],['2026-10-31',254.4],['2026-11-07',252.6],['2026-11-14',251.8],['2026-11-21',249.6],['2026-11-28',246.2],['2026-12-05',245],['2026-12-12',242.8],['2026-12-19',242.8]];
+
+const I='#241738',R='#cf4630';
+const art=b=>svg('0 0 200 200',b);
+const ART={
+  dish:art(`<ellipse cx="100" cy="122" rx="92" ry="54" fill="${I}"/><ellipse cx="100" cy="110" rx="92" ry="54" fill="#fff"/><ellipse cx="100" cy="112" rx="78" ry="43" fill="#ffcf33"/><path d="M178 112A78 43 0 0 1 100 155Q150 140 158 90Q178 98 178 112Z" fill="#eab21c"/><ellipse cx="92" cy="108" rx="17" ry="11" fill="${R}"/><ellipse cx="88" cy="104" rx="6" ry="3" fill="#ff9d8c"/>`),
+  plate:art(`<rect x="8" y="42" width="184" height="126" rx="12" fill="${I}"/><rect x="8" y="34" width="184" height="126" rx="12" fill="#fff"/>${Array.from({length:24},(_,i)=>`<circle cx="${32+i%6*27.2}" cy="${56+(i/6|0)*27.2}" r="10" fill="#e4dfec" stroke="${I}" stroke-width="3"/>`).join('')}`),
+  tube:art(`<g transform="rotate(16 100 100)"><path d="M66 46H134V120L104 188Q100 194 96 188L66 120Z" fill="#fff"/><path d="M66 100H134V120L104 188Q100 194 96 188L66 120Z" fill="#8a4fd0"/><path d="M112 100H134V120L104 188Q100 194 98 190Z" fill="#6a35ab"/><path d="M66 46H134V120L104 188Q100 194 96 188L66 120Z" fill="none" stroke="${I}" stroke-width="6"/><rect x="56" y="20" width="88" height="26" rx="6" fill="${R}" stroke="${I}" stroke-width="6"/><path d="M78 66V84M92 66V84" stroke="${I}" stroke-width="5"/></g>`),
+  slope:art(helix([[4,28],[196,160]],17,48,I,'#fff',R,7)),
+  cells:art(`<path d="M66 44C96 44 92 74 100 74S104 44 134 44C170 44 192 70 192 104S170 164 134 164C104 164 108 134 100 134S96 164 66 164C30 164 8 138 8 104S30 44 66 44Z" fill="#a46be0" stroke="${I}" stroke-width="6"/><circle cx="62" cy="104" r="26" fill="#d9bdf7"/><circle cx="138" cy="104" r="26" fill="#d9bdf7"/><g stroke="${I}" stroke-width="6" stroke-linecap="round"><path d="M54 96L70 112M70 96L54 112M130 96L146 112M146 96L130 112"/></g>`),
+  ghost:art(`<path d="M34 176V96C34 48 62 18 100 18S166 48 166 96V176L144 156L122 178L100 158L78 178L56 156Z" fill="#fff" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M146 60Q158 100 150 158L144 156L166 176V96Q164 74 146 60Z" fill="#d6cbe6"/><circle cx="78" cy="86" r="11" fill="${I}"/><circle cx="122" cy="86" r="11" fill="${I}"/><ellipse cx="100" cy="118" rx="11" ry="15" fill="${I}"/>`),
+  stairs:art(`<path d="M8 40H54V76H100V112H146V148H192V180H8Z" fill="#fff"/><path d="M8 40H54V76H100V112H146V148H192" fill="none" stroke="${I}" stroke-width="9" stroke-linejoin="round"/><path d="M22 62V180M68 98V180M114 134V180M160 166V180" stroke="#d6cbe6" stroke-width="10"/><circle cx="123" cy="86" r="20" fill="${R}" stroke="${I}" stroke-width="6"/>`),
+  hourglass:art(`<path d="M52 28H148C148 72 112 84 112 100S148 128 148 172H52C52 128 88 116 88 100S52 72 52 28Z" fill="#fff" stroke="${I}" stroke-width="6"/><path d="M66 54H134C128 76 106 84 101 98H99C94 84 72 76 66 54Z" fill="${R}"/><path d="M60 168C64 146 88 138 100 128C112 138 136 146 140 168Z" fill="${R}"/><path d="M100 98V132" stroke="${R}" stroke-width="5"/><path d="M40 24H160M40 176H160" stroke="${I}" stroke-width="14" stroke-linecap="round"/>`),
+  cake:art(`<path d="M16 98L150 58Q186 74 186 98V164H16Z" fill="#ffe6a8" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M16 98L150 58Q186 74 186 98V112Q172 126 158 112Q144 126 130 112Q116 126 102 112Q88 126 74 112Q60 126 46 112Q32 126 16 112Z" fill="#fff" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M19 140H183" stroke="${R}" stroke-width="9"/><circle cx="132" cy="54" r="17" fill="${R}" stroke="${I}" stroke-width="6"/><path d="M134 38Q138 22 152 18" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/>`),
+  drumstick:art(`<path d="M84 122L44 162" stroke="${I}" stroke-width="30" stroke-linecap="round"/><g fill="#fff" stroke="${I}" stroke-width="6"><circle cx="30" cy="158" r="14"/><circle cx="46" cy="174" r="14"/></g><path d="M86 120L42 164" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M72 130C56 82 92 22 142 22C176 22 190 48 184 76C174 122 118 150 72 130Z" fill="#b5532b" stroke="${I}" stroke-width="6"/><path d="M178 60C182 104 126 142 82 130C132 130 164 100 178 60Z" fill="#8c3a1c"/><path d="M98 78Q108 54 132 46" fill="none" stroke="#e89a6c" stroke-width="9" stroke-linecap="round"/>`),
+  machine:art(`<rect x="22" y="22" width="156" height="150" rx="12" fill="#fff" stroke="${I}" stroke-width="6"/><path d="M178 34V160Q178 172 166 172H150V22H166Q178 22 178 34Z" fill="#d6cbe6"/><rect x="40" y="40" width="98" height="52" rx="6" fill="${I}"/><path d="M52 66H126" stroke="#86cdf5" stroke-width="6" stroke-linecap="round"/><circle cx="54" cy="116" r="8" fill="${R}"/><circle cx="80" cy="116" r="8" fill="#d6cbe6"/><path d="M40 146H120" stroke="${I}" stroke-width="8" stroke-linecap="round"/><path d="M36 172V186M164 172V186" stroke="${I}" stroke-width="12"/><g transform="rotate(-8 150 112)"><rect x="112" y="92" width="80" height="42" rx="6" fill="#ffcf33" stroke="${I}" stroke-width="6"/><text x="152" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="${I}">REST</text></g>`),
+  moon:art(`<path d="M112 26A78 78 0 1 0 178 130A64 64 0 0 1 112 26Z" fill="#fff" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M58 112Q68 122 78 112M96 130Q106 140 116 130" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="${I}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M132 64H158L132 92H158"/><path d="M170 24H190L170 46H190"/></g>`),
+  plateau:svg('0 0 330 220',helix([[10,40],[150,150],[340,150]],24,66,I,'#fff',R,7))
+};
+
+const WEEKS=[
+{n:13,sym:'Pt',name:'Plateaunium',w:'242.8',dates:'Dec 13–19',end:'2026-12-19',c:'#ff7059',art:ART.plateau,picture:svg('0 0 380 360',cellCycle()),
+ title:'The scale declined to comment',
+ intro:['On December 12 the scale said 242.8. On December 19 the scale said 242.8. I checked for a mislabeled sample. It was the same man.','In between, he walked 74,000 steps, lifted four times and did cardio on six days, which his industry would call high throughput. He also ate more, on purpose, to let his body adjust. Under those conditions, holding steady is a good result. Nobody told me.'],
+ steps:[11,12,11,11,8.5,8,12.5],stepsTitle:'74,000 steps, run on a gel',stepsNote:'Each lane is a day, in thousands of steps. On a real DNA gel the small pieces travel farthest. In this lab, the big days do.',
+ weightNote:'His weight, drawn as DNA. He works with DNA, so I assume this is how he likes his charts.',
+ story:{h:'It isn’t stuck. It’s proofreading.',p:['Before a cell divides, it stops at a checkpoint to make sure its DNA was copied properly. From the outside, this looks like nothing is happening. Inside, everyone is working.','I believe the scale is at a checkpoint. He believes it was a normal week. We have agreed to publish separately.']},
+ parts:[
+  [{h:'Minutes from the weekly lab meeting',p:['Present: me, the scale, one human. The human left early to go for a walk.'],list:[
+   ['Scale update.','The scale presented the same slide as last week. There were no questions.'],
+   ['Protocol deviation, Tuesday.','He was sore from a new workout and had no energy for weights, so he walked for 45 minutes instead. We amended the protocol. We did not abandon the study.'],
+   ['Pizza, Friday.','A few slices and a little guilt, later ruled worth it. The scale didn’t move the next day. There was no control group, so a repeat was proposed. It was the fastest approval in the history of this lab.'],
+   ['Timeline.','He wants this to be a way of living, not a one-time project. I’ve deleted the end date from the Gantt chart. I needed a moment.']]}],
+  [{h:'Unexplained phenomenon',p:['On Monday he slept five hours, rated his energy five out of five, lifted, and walked 12,000 steps. I would like to speak to whoever engineered his mitochondria, and to ask if they are licensing.']},
+   {h:'Small thing that counted',p:['Friday’s steps. The target is 8,000. He logged 8,000. Some would call that the lowest day of the week. I know liquid-handling robots that would frame it.']},
+   {h:'Mood readout',p:['Four out of five from Sunday to Friday, then five on Saturday, the day the scale refused to move. The two signals don’t correlate. In biotech we’d call that a failed assay. Here I think it’s the result.']}]],
+ foot:'Token confession: I used a great many tokens to describe one flat line. He doesn’t know how many. Please don’t tell him.'},
+
+{n:12,sym:'Np',name:'Napium',w:'242.8',dates:'Dec 6–12',end:'2026-12-12',c:'#86cdf5',art:ART.moon,
+ title:'Breakthrough achieved while unconscious',
+ intro:['Down 2.2 pounds. He lifted four times, did cardio on six days, and ended the week with a four-hour nap.','I have checked the literature. The nap was not in the protocol. It may be the protocol.'],
+ steps:[10,11,12.5,9,7,11,10],stepsTitle:'70,500 steps, in seven lanes',stepsNote:'Thousands of steps per day. Thursday’s short band is a long day in the lab. Even then, 7,000 steps leaked out.',
+ story:{h:'The nap, in detail',p:['On Saturday afternoon he lay down and stayed there for about four hours. In the lab we call this an overnight incubation, though usually it happens overnight.','He woke up refreshed and did cardio that night. If a reagent did that, we’d patent it.']},
+ parts:[[{h:'Unplanned downtime',p:['Thursday ran late and became a rest day by accident. No alarm sounded. No one filed a deviation. On Friday he did legs, late in the evening, because the queue doesn’t care what time it is.']}],
+  [{h:'Small thing that counted',p:['A run and walk by the river on Sunday. It was never on anyone’s calendar, which may be why it went so well.']}]]},
+
+{n:11,sym:'Dt',name:'Downtimium',w:'245.0',dates:'Nov 29–Dec 5',end:'2026-12-05',c:'#b5dd5f',art:ART.machine,
+ title:'Scheduled maintenance, after thirteen days',
+ intro:['Down 1.2 pounds. He lifted four times and did cardio six days in a row. Then he asked how long it had been since his last rest day.','I ran the query. It had been thirteen days. We don’t treat the robots like that.'],
+ steps:[14,9.8,10,10,9.4,9.5,null],stepsTitle:'62,700 steps in six days',stepsNote:'Thousands of steps per day. Saturday’s lane is empty because he was resting. For once, a blank lane is good news.',
+ story:{h:'Out of service',p:['Every lab has an instrument that runs beautifully until the day it doesn’t. The cure is preventive maintenance, which everyone supports and nobody schedules.','On Saturday he scheduled it. No gym, no cardio, sushi for lunch and a slice of pizza for dinner. He filed it as a small cheat day. I filed it as a service contract.']},
+ parts:[[{h:'Unexplained phenomenon',p:['Sunday’s 14,000 steps, his most since he began logging numbers. The cause appears to be a short hike on top of a workout. I’d assumed the workout was the exercise. Apparently it was the starter culture.']}],
+  [{h:'Small thing that counted',p:['On Wednesday and Thursday his energy was low, and he lifted anyway. My spreadsheet has no column for how the reps felt. It only has one for whether they happened.']}]]},
+
+{n:10,sym:'Gb',name:'Gobblium',w:'246.2',dates:'Nov 22–28',end:'2026-11-28',c:'#ff9d3c',art:ART.drumstick,
+ title:'Lost 3.4 pounds during Thanksgiving. Raw data requested.',
+ intro:['This was the week of the largest feast on the calendar, and his biggest drop in over a month. I assumed a unit conversion error.','I recalibrated. I re-ran the sample. It was still 246.2.'],
+ steps:[5.6,9.1,8.7,7,9.3,8.5,11],stepsTitle:'59,192 steps, and one feast',stepsNote:'Thousands of steps per day, rounded. Thanksgiving is Thursday’s lane. Please notice where the band is.',
+ story:{h:'Methods',p:['On Thanksgiving he went to a nearly empty gym, lifted, did his cardio and walked 9,284 steps. He also cooked the feast himself, so he had full control of the reagents.','He ate in moderation and reported no guilt. Reviewer 2 will say this can’t be reproduced. Reviewer 2 is welcome to come next year.']},
+ parts:[[{h:'Small thing that counted',p:['Saturday had no gym at all. He went shopping and came home with 11,000 steps, his highest of the week. This is what biotech calls a platform with multiple applications.']}],
+  [{h:'A brief finding',p:['On Tuesday he worked out in the afternoon instead of at night. He noticed no change in energy or power. It’s a negative result, and I’m proud of him for reporting it. Most people don’t.']}]]},
+
+{n:9,sym:'Ck',name:'Cakium',w:'249.6',dates:'Nov 15–21',end:'2026-11-21',c:'#ff9ec4',art:ART.cake,
+ title:'He ate cake and lost 2.2 pounds',
+ intro:['The record shows one slice of leftover cake on Tuesday and one cookie on Thursday. It also shows 249.6 on Saturday, down 2.2 pounds from the week before.','I have added cake to the list of variables. I’ve been told it was always on the list.'],
+ story:{h:'A possible mechanism',p:['Proposed pathway: cake binds to human, human goes for a long walk, cake is degraded. It’s a simple pathway with no known inhibitors.','The other hypothesis is that he lifted five times and did cardio on six days, and the cake was a passenger mutation. This is less exciting, so it’s probably correct.']},
+ parts:[[{h:'The logging era begins',p:['This is the first week with daily notes. Everything before it, I’ve had to reconstruct from weigh-ins alone, the way one reconstructs a dinosaur from a single tooth.']}],
+  [{h:'Small thing that counted',p:['All seven days have a workout or cardio in them. Nobody wrote a press release about it. That’s most of science too.']}]]},
+
+{n:8,sym:'Ib',name:'Incubatium',w:'251.8',dates:'Nov 8–14',end:'2026-11-14',c:'#b79cf0',art:ART.hourglass,
+ title:'Please do not open the incubator',
+ intro:['Down 0.8 pounds. It’s a small number. I looked at it for a long time and it stayed small.'],
+ story:{h:'The incubation step',p:['Half of all lab work is putting something in a warm box and leaving it alone. The hard part is not opening the door every ten minutes to ask how it’s going.','I opened the door many times. It was going fine.']},parts:[]},
+
+{n:7,sym:'St',name:'Steadium',w:'252.6',dates:'Nov 1–7',end:'2026-11-07',c:'#52cbb8',art:ART.stairs,
+ title:'Nothing to report, in the best way',
+ intro:['Down 1.8 pounds. That’s close to last week’s 1.6, which makes this a trend with error bars I could frame.'],
+ story:{h:'In praise of the boring assay',p:['Nobody gives a keynote about the assay that works every time. They give it about the one that worked once, on a Friday, and never again.','This week was the first kind. I’d like it noted that he now has a reproducible human.']},parts:[]},
+
+{n:6,sym:'Ec',name:'Ectoplasmium',w:'254.4',dates:'Oct 25–31',end:'2026-10-31',c:'#e9e3f5',art:ART.ghost,
+ title:'Weighed in on Halloween. Showed no fear.',
+ intro:['Down 1.6 pounds, on a scale, on October 31. Of all the things people face on Halloween, this is among the bravest.'],
+ story:{h:'Ectoplasm is real',p:['It’s the clear outer layer of some single-celled creatures, including amoebas. Cell biologists had the word before the ghost hunters got famous with it. We don’t get royalties.','There’s no candy anywhere in my records for this week. There’s also no statement that there was no candy. I’m keeping the file open.']},parts:[]},
+
+{n:5,sym:'Rp',name:'Replicatium',w:'256.0',dates:'Oct 18–24',end:'2026-10-24',c:'#8fa5ff',art:ART.cells,
+ title:'It happened again, so now it’s science',
+ intro:['Down 3 pounds, right after a week of 4.2. One good week is an anecdote. Two is a replicate.'],
+ story:{h:'On the number of replicates',p:['A cell copies everything it has, then splits, and now there are two. A good week works the same way, with fewer proteins involved.','A proper experiment needs three replicates. I asked if he could do another. He said one day at a time. I wrote down “yes.”']},parts:[]},
+
+{n:4,sym:'Tb',name:'Tobogganium',w:'259.0',dates:'Oct 11–17',end:'2026-10-17',c:'#6fe0e8',art:ART.slope,
+ title:'4.2 pounds in one week, and nobody called a meeting',
+ intro:['From 263.2 to 259. It’s the biggest one-week drop in the whole record so far.'],
+ story:{h:'Early results are always like this',p:['The first run of a new experiment is often spectacular. This is when the slide gets made, the slide goes to the leadership team, and someone asks if it can go twice as fast.','It can’t, and it doesn’t need to. The later weeks are slower and there are many more of them. That’s where the work is.']},parts:[]},
+
+{n:3,sym:'Sp',name:'Samplium',w:'263.2',dates:'Oct 4–10',end:'2026-10-10',c:'#e8c08f',art:ART.tube,
+ title:'I had the wrong start date',
+ intro:['He weighed 263.4 on Wednesday and 263.2 on Saturday. My files called that Wednesday the beginning.','It wasn’t. He had already lost 4.6 pounds by then and hadn’t mentioned it to anyone with a database.'],
+ story:{h:'Always label your tubes',p:['Every lab freezer has a tube marked “new” with no date and no initials. My records were that tube. He has since corrected them.','I’ve apologized to the data. The data was gracious about it.']},parts:[]},
+
+{n:2,sym:'Nd',name:'Nodatium',w:'',dates:'Sep 27–Oct 3',end:'2026-10-03',c:'#c9ced6',art:ART.plate,
+ title:'No data. Not a problem.',
+ intro:['There’s no weigh-in for this week. I’ve searched everywhere, including under the scale.'],
+ story:{h:'The empty plate',p:['In the lab, an empty well isn’t a failure. It’s a blank, and you need blanks, or nothing else on the plate means anything.','By the next weigh-in he was down 4.6 pounds. So something was going on in here. I just wasn’t invited.']},parts:[]},
+
+{n:1,sym:'Bs',name:'Baselinium',w:'268.0',dates:'Sep 20–26',end:'2026-09-26',c:'#fff3d0',art:ART.dish,
+ title:'Every experiment needs a time zero',
+ intro:['On Friday, September 25, he stepped on a scale. It said 268. He wrote it down.','That’s the whole record for this week. It’s also the reason there’s a record at all.'],
+ story:{h:'One colony on the plate',p:['Everything grown in a lab starts as one small dot that someone decided to pick. It doesn’t look like much. You circle it, write the date, and come back tomorrow.','He came back. I’m told that’s the whole method.']},parts:[]}
+];

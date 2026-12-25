@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>imscidad</title>
+<meta name="claude:search" content="A small personal website: a two-line home page with stacked toy blocks, a wall of weekly boxes styled like chemical elements, and a page for each week. Posts are a funny fitness journal for family and friends, narrated by Tetra, a cartoon single-celled AI, with cell biology jokes, steps drawn as a lab gel and weight drawn as a DNA helix. Also: blog, weekly log, one day at a time.">
+<meta name="description" content="Immigrant. Scientist. Dad. Taking it one day at a time.">
+<meta property="og:title" content="imscidad">
+<meta property="og:description" content="Immigrant. Scientist. Dad. Taking it one day at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff7059'/%3E%3Ctext x='4' y='23' font-family='sans-serif' font-size='18' font-weight='700' fill='%23241738'%3EIm%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<main class="home" id="v-home" tabindex="-1">
+  <div>
+    <h1>Immigrant. Scientist. Dad.</h1>
+    <p>Taking it one day at a time.</p>
+    <a class="go" href="#odaat">One day at a time →</a>
+  </div>
+  <svg id="blocks" viewBox="0 0 560 590" role="img" aria-label="Three toy blocks marked like chemical elements: Im for immigrant, Sci for scientist and Dad for dad, with a bubbling flask on top"></svg>
+</main>
+
+<div id="v-odaat" hidden>
+  <main tabindex="-1">
+    <nav><a href="#home">imscidad</a></nav>
+    <div class="meet">
+      <div>
+        <h1>One day at a time</h1>
+        <p>Hello. I’m Tetra, the AI following one immigrant scientist dad as he gets fitter. I report to his family, friends and well-wishers. That’s you.</p>
+        <p>I’m named after <em>Tetrahymena</em>, the single-celled swimmer from his PhD in cell biology. These days he works in biotech, where robots run experiments by the plateful. This experiment has a sample size of one, and he keeps walking off.</p>
+        <p>Every week gets a box and a new element. The periodic table stops at 118. I don’t intend to.</p>
+      </div>
+      <svg id="me" viewBox="0 0 320 330" role="img" aria-label="Tetra, a purple pear-shaped cell fringed with tiny hairs, wearing lab goggles and holding a clipboard"></svg>
+    </div>
+    <ol class="wall" id="wall" reversed></ol>
+  </main>
+</div>
+
+<div id="v-week" hidden></div>
+
+<script src="draw.js"></script>
+<script src="weeks.js"></script>
+<script src="app.js"></script>
+</body></html>
