@@ -21,37 +21,60 @@ const gel=s=>{
   return `<div class="gel" role="img" aria-label="Thousands of steps per day: ${days.map((d,i)=>d+' '+(s[i]??'not logged')).join(', ')}"><b></b>${days.map(d=>`<b>${d}</b>`).join('')}<div class="lane lad">${[4,8,12].map(v=>`<i style="${y(v)}"></i><span style="${y(v)}">${v}k</span>`).join('')}</div>${s.map(v=>`<div class="lane">${v==null?'':`<i style="${y(v)}"></i><span style="${y(v)}">${v}k</span>`}</div>`).join('')}</div>`;
 };
 
-/* Weight as a helix, from the first weigh-in to the end of the open week. */
-let points=[];
+/* Weight as a thin helix across the page, with hand-written notes pointing at days. */
+let strip=null;
 const day=d=>+new Date(d+'T12:00:00'),short=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const drawWeight=()=>{
-  const el=$('#wt');if(!el||!el.clientWidth)return;
-  const W=el.clientWidth,l=14,r=14,a=day(points[0][0]),z=day(points.at(-1)[0]),first=points[0][1],[ld,lw]=points.at(-1);
-  const Y=v=>74+(first-v)/(first-lw)*180,x=W-r,y=Y(lw);
-  el.innerHTML=helix(points.map(([d,v])=>[l+(day(d)-a)/(z-a)*(W-l-r),Y(v)]),17,46,'var(--line)','#4c9fd0','var(--rule)',4.5)
-  +`<text class="k" x="${l}" y="26">${first} lb</text><text x="${l}" y="45">${short(points[0][0])}</text><text class="k" x="${x}" y="${y+48}" text-anchor="end">${lw} lb</text><text x="${x}" y="${y+67}" text-anchor="end">${short(ld)}</text>`;
+const drawStrip=()=>{
+  const el=$('#strip');if(!el||!el.clientWidth)return;
+  const P=strip.points,W=el.clientWidth,narrow=W<560,H=204,l=8,r=8,a=day(P[0][0]),z=day(P.at(-1)[0]),lw=P.at(-1)[1];
+  const X=d=>l+(day(d)-a)/(z-a)*(W-l-r),Y=v=>64+(P[0][1]-v)/(P[0][1]-lw)*70;
+  const at=d=>{let i=1;while(i<P.length-1&&P[i][0]<d)i++;const[p,q]=[P[i-1],P[i]];return Y(p[1]+(q[1]-p[1])*(day(d)-day(p[0]))/(day(q[0])-day(p[0])))};
+  const notes=strip.notes.filter(n=>!(narrow&&n.wide)).map(n=>{
+    const x=X(n.d),y=at(n.d),up=n.up,ty=up?20:H-24,s=up?1:-1,y1=ty+(up?26:-18),y2=y-s*14;
+    return `<path d="M${x-10} ${y1}Q${x-16} ${(y1+y2)/2} ${x} ${y2}M${x-8} ${y2-s*5}L${x} ${y2}L${x+3} ${y2-s*9}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${n.t.map((t,i)=>`<text class="hand" x="${x}" y="${ty+i*18}" text-anchor="middle">${t}</text>`).join('')}`}).join('');
+  el.innerHTML=helix(P.map(([d,v])=>[X(d),Y(v)]),8,26,'var(--line)','#4c9fd0','var(--rule)',3)+notes
+  +`<text class="k" x="${l}" y="20">${P[0][1]} lb</text><text x="${l}" y="38">${short(P[0][0])}</text><text class="k" x="${W-r}" y="${Y(lw)-(narrow?48:38)}" text-anchor="end">${lw} lb</text><text x="${W-r}" y="${Y(lw)-(narrow?30:20)}" text-anchor="end">${short(P.at(-1)[0])}</text>`;
 };
-const ro=new ResizeObserver(drawWeight);
+const ro=new ResizeObserver(drawStrip);
 
+/* Logged gym weights, before and after. */
+const lifts=e=>{
+  const top=Math.max(...e.rows.map(r=>r[2]));
+  return `<section><h2>${e.h}</h2>${e.rows.map(([n,a,b])=>`<div class="lift"><span>${n}</span><span>${a} → <b>${b} lb</b></span><i style="width:${b/top*100}%"><u style="width:${a/b*100}%"></u></i></div>`).join('')}<p class="note">${e.note}</p></section>`;
+};
+
+/* The change since the previous box that has a weight, and since the start. */
+const change=e=>{
+  const first=WEIGHTS[0][1],prev=WEEKS.slice(WEEKS.indexOf(e)+1).find(w=>w.w);
+  if(!e.w||!prev)return '';
+  const f=v=>(v>0?'−':v<0?'+':'')+Math.abs(v).toFixed(1)+' lb',gap=e.n-prev.n;
+  const items=[[f(prev.w-e.w),gap===1?'this week':'in two weeks']];
+  if(+prev.w!==first)items.push([f(first-e.w),'since September']);
+  return `<div class="stats">${items.map(([a,b])=>`<div><b>${a}</b> ${b}</div>`).join('')}</div>`;
+};
+
+/* A post is a list of blocks. Each week sets its own order, so posts don't all look alike. */
+const blocks={
+  strip:e=>`<section class="full"><h2>${e.strip.h}</h2><svg id="strip" role="img" aria-label="Weight drawn as a thin DNA helix, from ${WEIGHTS[0][1]} pounds in September to ${e.w}, with notes on some of the days"></svg></section>`,
+  steps:e=>`<section><h2>${e.stepsTitle}</h2>${gel(e.steps)}<p class="note">${e.stepsNote}</p></section>`,
+  lifts:e=>lifts(e.lifts),
+  pathway:e=>`<section class="full"><h2>${e.pathway.h}</h2><div class="path">${e.pathway.steps.map(([a,t])=>`<div>${a}<span>${t}</span></div>`).join('<em aria-hidden="true">→</em>')}</div>${paras(e.pathway.p)}</section>`,
+  story:e=>`<section class="wide${e.flip?' flip':''}">${e.picture||`<div class="art" style="background:${e.c}">${e.art}</div>`}<div><h2>${e.story.h}</h2>${paras(e.story.p)}</div></section>`,
+  parts:e=>e.parts.map(p=>`<section>${p.map(s=>`<h2>${s.h}</h2>${paras(s.p||[])}${s.list?`<ul>${s.list.map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('')}</ul>`:''}`).join('')}</section>`).join('')
+};
 const post=e=>{
   const i=WEEKS.indexOf(e);
-  points=WEIGHTS.filter(p=>p[0]<=e.end);
-  const lost=(points[0][1]-points.at(-1)[1]).toFixed(1).replace('.0','');
-  const weight=points.length>1&&e.w?`<section><h2>${e.weightTitle||`Down ${lost} pounds since September`}</h2><svg id="wt" role="img" aria-label="Weight drawn as a DNA helix, from ${points[0][1]} pounds on ${short(points[0][0])} to ${points.at(-1)[1]} on ${short(points.at(-1)[0])}"></svg>${e.weightNote?`<p class="note">${e.weightNote}</p>`:''}</section>`:'';
-  const steps=e.steps?`<section><h2>${e.stepsTitle}</h2>${gel(e.steps)}<p class="note">${e.stepsNote}</p></section>`:'';
-  const pic=e.picture||`<div class="art" style="background:${e.c}">${e.art}</div>`,story=`<h2>${e.story.h}</h2>${paras(e.story.p)}`;
-  const main=weight&&!steps?`<section>${story}</section>`:`<section class="wide">${pic}<div>${story}</div></section>`;
-  const parts=e.parts.map(p=>`<section>${p.map(s=>`<h2>${s.h}</h2>${paras(s.p||[])}${s.list?`<ul>${s.list.map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('')}</ul>`:''}`).join('')}</section>`).join('');
+  strip=e.strip?{points:WEIGHTS.filter(p=>p[0]<=e.end),notes:e.strip.notes}:null;
   $('#v-week').innerHTML=`<main tabindex="-1">
     <nav><a href="#home">imscidad</a><a href="#odaat">One day at a time</a></nav>
-    <div class="hero"><div class="box" style="background:${e.c}">${face(e)}</div><div><h1>${e.title}</h1>${paras(e.intro)}</div></div>
+    <div class="hero"><div class="box" style="background:${e.c}">${face(e)}</div><div><h1>${e.title}</h1>${paras(e.intro)}${change(e)}</div></div>
   </main>
-  <div class="sheet"><main>${steps}${weight}${main}${parts}</main></div>
+  <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
   <main>
     <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
     <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Tetra is Claude, an AI, working under a lab name. He checks these posts before they go up.</p></footer>
   </main>`;
-  ro.disconnect();if($('#wt'))ro.observe($('#wt'));
+  ro.disconnect();if(strip)ro.observe($('#strip'));
 };
 
 const show=first=>{
