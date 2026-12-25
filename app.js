@@ -6,12 +6,14 @@ $('#blocks').innerHTML=`<g fill="#241738" font-family="Rubik,sans-serif"><path d
 +block(20,352,'#86cdf5','#b9e4fb','#559fca','Sci','Scientist',108)+block(262,352,'#fff','#fff','#cdc3da','Dad','Dad',88)
 +block(136,132,'#ff7059','#ff9d8c','#cf4630','Im','Immigrant',118)
 +`<g transform="translate(262 18)"><path d="M-14 6V42L-44 92Q-50 104-36 104H36Q50 104 44 92L14 42V6Z" fill="#fff" opacity=".85"/><path d="M-28 66H28L44 92Q50 104 36 104H-36Q-50 104-44 92Z" fill="#8a4fd0"/><path d="M8 66H28L44 92Q50 104 36 104H20Q30 92 8 66Z" fill="#6a35ab"/><rect x="-20" y="0" width="40" height="9" rx="4" fill="#241738"/><circle cx="-12" cy="84" r="6" fill="#d9bdf7"/><circle cx="6" cy="76" r="4" fill="#d9bdf7"/><circle cx="2" cy="52" r="4" fill="#8a4fd0"/></g></g>`;
-const link=(w,t)=>w?`<a href="#week-${w.n}">${t}</a>`:'<span></span>';
-const face=e=>`${e.art}<div><span>Week ${e.n}</span><span>${e.w?e.w+' lb':'no weigh-in'}</span></div><b>${e.sym}</b><strong>${e.name}</strong><span>${e.dates}</span>`;
+/* Weekly posts have a number n. Bonus posts have an id and a corner label instead. */
+const slug=e=>e.id||'week-'+e.n,label=e=>e.n?'Week '+e.n:'Bonus';
+const link=(w,t)=>w?`<a href="#${slug(w)}">${t(label(w))}</a>`:'<span></span>';
+const face=e=>`${e.art}<div><span>${label(e)}</span><span>${e.corner||(e.w?e.w+' lb':'no weigh-in')}</span></div><b>${e.sym}</b><strong>${e.name}</strong><span>${e.dates}</span>`;
 const paras=a=>a.map(t=>`<p>${t}</p>`).join('');
 
 $('#me').innerHTML=tetra(true);
-$('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="#week-${e.n}">${face(e)}</a></li>`).join('');
+$('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="#${slug(e)}">${face(e)}</a></li>`).join('');
 
 /* Steps as bands on a gel. A null day leaves an empty lane. */
 const gel=s=>{
@@ -46,14 +48,14 @@ const post=e=>{
   </main>
   <div class="sheet"><main>${steps}${weight}${main}${parts}</main></div>
   <main>
-    <div class="pager">${link(WEEKS[i+1],'← Week '+(e.n-1))}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],'Week '+(e.n+1)+' →')}</div>
+    <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
     <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Tetra is Claude, an AI, working under a lab name. He checks these posts before they go up.</p></footer>
   </main>`;
   ro.disconnect();if($('#wt'))ro.observe($('#wt'));
 };
 
 const show=first=>{
-  const h=location.hash.slice(1),e=WEEKS.find(w=>'week-'+w.n===h),v=e?'week':h==='odaat'?h:'home';
+  const h=location.hash.slice(1),e=WEEKS.find(w=>slug(w)===h),v=e?'week':h==='odaat'?h:'home';
   if(e)post(e);
   for(const k of['home','odaat','week'])$('#v-'+k).hidden=k!==v;
   document.title=e?e.title+' · imscidad':v==='odaat'?'One day at a time · imscidad':'imscidad';
