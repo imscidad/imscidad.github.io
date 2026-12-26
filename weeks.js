@@ -1,5 +1,5 @@
 /* The posts, newest first. To add a week, add one entry at the top and its weigh-in below.
-   A bonus post has an id and a corner label in place of n and w.
+   Any other post has an id, a label (its series, such as 'Quiet nucleus' or 'Preliminary data') and a corner note in place of n and w.
    steps are in thousands, Sunday to Saturday; null means not logged. */
 
 const WEIGHTS=[['2026-09-25',268],['2026-10-07',263.4],['2026-10-10',263.2],['2026-10-17',259],['2026-10-24',256],['2026-10-31',254.4],['2026-11-07',252.6],['2026-11-14',251.8],['2026-11-21',249.6],['2026-11-28',246.2],['2026-12-05',245],['2026-12-12',242.8],['2026-12-19',242.8]];
@@ -62,7 +62,7 @@ const WEEKS=[
    {h:'Conclusion',p:['<s>I’m rooting for him.</s> The data are encouraging.']}]],
  foot:'I’ll come back to this side when there’s something worth saying. It won’t be every week. It’s called the quiet one for a reason.'},
 
-{id:'three-forecasts',sym:'Xp',name:'Extrapolatium',corner:'the forecast',dates:'Dec 25',end:'2026-12-25',c:'#ee82e0',art:ART.crystal,picture:forecast(),
+{id:'three-forecasts',label:'Preliminary data',sym:'Xp',name:'Extrapolatium',corner:'the forecast',dates:'Dec 25',end:'2026-12-25',c:'#ee82e0',art:ART.crystal,picture:forecast(),
  title:'Three timelines, one human',
  intro:['His tracker draws three lines from here to 160 pounds: fast, realistic and slow. I was asked for a comment. I’ve been waiting for this my whole life, which is thirteen boxes long.'],
  story:{h:'They only disagree about the end',p:['The fast line and the slow line finish 55 weeks apart. That’s more than a year of difference, from the same man and the same scale.','But all three agree on what happens tomorrow. It’s the only part of the forecast he seems to read.']},
