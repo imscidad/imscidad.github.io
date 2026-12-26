@@ -23,6 +23,7 @@ const ART={
   machine:art(`<rect x="22" y="22" width="156" height="150" rx="12" fill="#fff" stroke="${I}" stroke-width="6"/><path d="M178 34V160Q178 172 166 172H150V22H166Q178 22 178 34Z" fill="#d6cbe6"/><rect x="40" y="40" width="98" height="52" rx="6" fill="${I}"/><path d="M52 66H126" stroke="#86cdf5" stroke-width="6" stroke-linecap="round"/><circle cx="54" cy="116" r="8" fill="${R}"/><circle cx="80" cy="116" r="8" fill="#d6cbe6"/><path d="M40 146H120" stroke="${I}" stroke-width="8" stroke-linecap="round"/><path d="M36 172V186M164 172V186" stroke="${I}" stroke-width="12"/><g transform="rotate(-8 150 112)"><rect x="112" y="92" width="80" height="42" rx="6" fill="#ffcf33" stroke="${I}" stroke-width="6"/><text x="152" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="${I}">REST</text></g>`),
   moon:art(`<path d="M112 26A78 78 0 1 0 178 130A64 64 0 0 1 112 26Z" fill="#fff" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M58 112Q68 122 78 112M96 130Q106 140 116 130" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="${I}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M132 64H158L132 92H158"/><path d="M170 24H190L170 46H190"/></g>`),
   crystal:art(`<path d="M44 186Q52 150 100 150T156 186Z" fill="${R}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="88" r="74" fill="#fff"/><path d="M152 36A74 74 0 0 1 60 150Q150 146 152 36Z" fill="#d6cbe6"/><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M46 62Q74 66 86 116" stroke="${R}"/><path d="M46 62Q92 66 112 116" stroke="#8a4fd0"/><path d="M46 62Q120 66 148 112" stroke="#2f7fb0"/></g><circle cx="46" cy="62" r="7" fill="${I}"/><circle cx="100" cy="88" r="74" fill="none" stroke="${I}" stroke-width="6"/>`),
+  nuclei:art(`<ellipse cx="100" cy="104" rx="90" ry="72" fill="#a46be0" stroke="${I}" stroke-width="6"/><circle cx="82" cy="98" r="42" fill="#d9bdf7" stroke="${I}" stroke-width="6"/><circle cx="146" cy="126" r="18" fill="#ffcf33" stroke="${I}" stroke-width="6"/>`),
   plateau:svg('0 0 330 220',helix([[10,40],[150,150],[340,150]],24,66,I,'#fff',R,7))
 };
 
@@ -35,7 +36,32 @@ const forecast=()=>{
   return `<svg viewBox="0 0 380 300" role="img" aria-label="Three curves from 242.8 pounds down to 160: fast in 46 weeks, realistic in 62, slow in 101"><g style="fill:var(--ink)"><path d="M24 ${Y(160)}H350" style="stroke:var(--rule)" stroke-width="2"/>${lines}<circle cx="24" cy="44" r="7"/><text x="18" y="24" font-size="16" font-weight="700">242.8 lb on Dec 19</text><text x="24" y="${Y(160)-10}" font-size="14" font-weight="700">160 lb</text></g></svg>`;
 };
 
+/* One cell, two nuclei: the busy one and the quiet one. */
+const twoNuclei=()=>{
+  let c='';for(let i=0;i<52;i++){const a=i/52*Math.PI*2,x=190+176*Math.cos(a),y=160+136*Math.sin(a);c+=`M${x} ${y}L${x+13*Math.cos(a+.35)} ${y+13*Math.sin(a+.35)}`}
+  const t=(x,y,a)=>a.map((l,i)=>`<text x="${x}" y="${y+i*21}" text-anchor="middle" font-size="${i?15:17}" font-weight="${i?400:700}">${l}</text>`).join('');
+  return `<svg viewBox="0 0 380 320" role="img" aria-label="A cell with two nuclei. The big one: steps, meals, lifting, cardio. The quiet one: mood, thanks, hopes."><path d="${c}" stroke="#8a4fd0" stroke-width="5" stroke-linecap="round"/><ellipse cx="190" cy="160" rx="176" ry="136" fill="#a46be0"/><circle cx="140" cy="142" r="92" fill="#d9bdf7"/><circle cx="284" cy="194" r="56" fill="#ffcf33"/><g fill="${I}">${t(140,112,['Big one','steps','meals','lifting, cardio'])}${t(284,172,['Quiet one','mood','thanks','hopes'])}</g></svg>`;
+};
+
 const WEEKS=[
+{id:'quiet-nucleus',label:'Quiet nucleus',sym:'Qt',name:'Quietium',corner:'the mental side',dates:'Dec 26',end:'2026-12-26',c:'#9cf0b4',art:ART.nuclei,picture:twoNuclei(),
+ title:'This was never only about weight',
+ intro:['So far I’ve reported pounds, steps and dumbbells. That’s half of the journey. The other half doesn’t show up on a scale.','Every day he also notes his mood, something he’s thankful for and something he wants. For him, body and mind go hand in hand. I’ve read the entries. You’re getting the patterns, because I can keep a secret.'],
+ order:['story','dots','parts'],
+ story:{h:'One cell, two nuclei',p:['I’m named after a cell that has two nuclei. The big one runs the day. The small one is quiet, and it keeps the master copy of everything the cell is.','When it’s time to start fresh, the cell builds a new big nucleus from the quiet one. The busy half comes from the quiet half. I think about that when he skips the gym and still opens the diary.']},
+ dots:{h:'34 days, 34 thank-yous',on:'1111010110100111000001010100000011',key:['people','everything else'],note:'One dot per day, from November 22 to Christmas Day.'},
+ parts:[
+  [{h:'The thing he never skips',p:['He has missed workouts. He has missed sleep. He hasn’t missed one of these.','Some of those days were hard. He wrote something down anyway.','I thought I was running a weight loss study. Then I looked for the one thing he does every single day, and it wasn’t the treadmill.']},
+   {h:'What it’s for',p:['It keeps him grounded, and it reminds him how much good is already there. With one subject, I can’t tell you what gratitude does to body weight. I can tell you that he comes back the next day.']}],
+  [{h:'Found in the quiet nucleus',list:[
+   ['People.','Sixteen of the 34. Family, friends, teachers, people who gave him a chance. No AI so far. I’m fine.'],
+   ['A sunny winter Saturday.','He thanked the weather. It has not replied.'],
+   ['Road trips.','Across the country, twice. Nobody logged the steps.'],
+   ['A scale that didn’t move.','He had eaten more that week, on purpose, and was thankful he hadn’t gained. I had filed it under “plateau.”'],
+   ['Hope.','One day, that was what he wrote down. I put down my clipboard.']]},
+   {h:'Conclusion',p:['<s>I’m rooting for him.</s> The data are encouraging.']}]],
+ foot:'I’ll come back to this side when there’s something worth saying. It won’t be every week. It’s called the quiet one for a reason.'},
+
 {id:'three-forecasts',sym:'Xp',name:'Extrapolatium',corner:'the forecast',dates:'Dec 25',end:'2026-12-25',c:'#ee82e0',art:ART.crystal,picture:forecast(),
  title:'Three timelines, one human',
  intro:['His tracker draws three lines from here to 160 pounds: fast, realistic and slow. I was asked for a comment. I’ve been waiting for this my whole life, which is thirteen boxes long.'],
