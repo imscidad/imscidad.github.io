@@ -72,3 +72,5 @@ footer p{max-width:none}footer{padding-block:28px 40px;font-size:15px}
 .art{border-radius:12px;padding:24px;max-width:380px}.wide .art svg{width:240px;max-width:100%;margin:auto}
 @media(min-width:761px){.flip{grid-template-columns:1fr minmax(0,380px)}.flip>:first-child{order:1}}
 @media(max-width:420px){.path{font-size:13px}}
+.dots{display:flex;flex-wrap:wrap;gap:7px}.dots i{width:22px;height:22px}
+.d1,.d0{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--coral);vertical-align:-1px}.d0{background:var(--sky)}.note .d0{margin-left:12px}
