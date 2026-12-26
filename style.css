@@ -75,3 +75,14 @@ footer p{max-width:none}footer{padding-block:28px 40px;font-size:15px}
 .dots{display:flex;flex-wrap:wrap;gap:7px}.dots i{width:22px;height:22px}
 .d1,.d0{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--coral);vertical-align:-1px}.d0{background:var(--sky)}.note .d0{margin-left:12px}
 .copy{max-width:1160px;margin:auto;padding:14px max(5vw,18px) 22px;font-size:14px}
+.write{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px clamp(24px,6vw,80px);align-items:start;padding-block:20px 48px}
+.write h1+p{margin-top:16px;font-size:19px}.write svg{width:100%;max-width:260px;display:block;margin-top:16px}
+.letter{position:relative;background:#fff;color:var(--dark);border-radius:12px;box-shadow:0 8px 0 var(--shade);padding:clamp(20px,4vw,36px)}
+.letter label{display:block;font-weight:500}.letter .dear{font:32px/1.2 "Patrick Hand","Comic Sans MS",cursive}
+.letter textarea,.letter input:not(.trap){width:100%;border:0;border-radius:0;background:none;color:inherit;font:22px/36px "Patrick Hand","Comic Sans MS",cursive}
+.letter textarea{display:block;margin:6px 0 20px;padding:0 2px;resize:vertical;background:repeating-linear-gradient(#0000 0 34px,#86cdf5 34px 36px) local}
+.letter input:not(.trap){border-bottom:2px solid #86cdf5;padding:4px 2px}.letter ::placeholder{color:#6a5f7c;opacity:1}
+.letter textarea:focus-visible,.letter input:focus-visible{outline:3px solid var(--dark);outline-offset:4px}
+.letter .go{border:0;background:var(--dark);color:#ffcf33;font:500 17px Rubik,sans-serif;cursor:pointer}.letter .go:disabled{opacity:.6}
+.letter .note{color:#5b4f6e}.trap{position:absolute;left:-9999px}
+@media(max-width:760px){.write{grid-template-columns:minmax(0,1fr)}.write svg{display:none}}
