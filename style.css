@@ -86,3 +86,6 @@ footer p{max-width:none}footer{padding-block:28px 40px;font-size:15px}
 .letter .go{border:0;background:var(--dark);color:#ffcf33;font:500 17px Rubik,sans-serif;cursor:pointer}.letter .go:disabled{opacity:.6}
 .letter .note{color:#5b4f6e}.trap{position:absolute;left:-9999px}
 @media(max-width:760px){.write{grid-template-columns:minmax(0,1fr)}.write svg{display:none}}
+.rate{width:100%;display:block}.rate text{fill:var(--soft);font-size:13px}.rate .k{fill:var(--ink);font-weight:700;font-size:15px}
+.rate .grid{stroke:var(--rule);stroke-width:1.5}.rate g path{fill:none;stroke-width:4;stroke-linejoin:round}.rate .r0{stroke:var(--line);fill:var(--line)}.rate .r1{stroke:#4c9fd0;fill:#4c9fd0}
+footer .go{margin-top:20px;font-size:17px}

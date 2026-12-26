@@ -2,7 +2,7 @@
    Any other post has an id, a label (its series, such as 'Quiet nucleus' or 'Preliminary data') and a corner note in place of n and w.
    steps are in thousands, Sunday to Saturday; null means not logged. */
 
-const WEIGHTS=[['2026-09-25',268],['2026-10-07',263.4],['2026-10-10',263.2],['2026-10-17',259],['2026-10-24',256],['2026-10-31',254.4],['2026-11-07',252.6],['2026-11-14',251.8],['2026-11-21',249.6],['2026-11-28',246.2],['2026-12-05',245],['2026-12-12',242.8],['2026-12-19',242.8]];
+const WEIGHTS=[['2026-09-25',268],['2026-10-07',263.4],['2026-10-10',263.2],['2026-10-17',259],['2026-10-24',256],['2026-10-31',254.4],['2026-11-07',252.6],['2026-11-14',251.8],['2026-11-21',249.6],['2026-11-28',246.2],['2026-12-05',245],['2026-12-12',242.8],['2026-12-19',242.8],['2026-12-26',240.4]];
 
 const I='#241738',R='#cf4630';
 const art=b=>svg('0 0 200 200',b);
@@ -23,6 +23,7 @@ const ART={
   machine:art(`<rect x="22" y="22" width="156" height="150" rx="12" fill="#fff" stroke="${I}" stroke-width="6"/><path d="M178 34V160Q178 172 166 172H150V22H166Q178 22 178 34Z" fill="#d6cbe6"/><rect x="40" y="40" width="98" height="52" rx="6" fill="${I}"/><path d="M52 66H126" stroke="#86cdf5" stroke-width="6" stroke-linecap="round"/><circle cx="54" cy="116" r="8" fill="${R}"/><circle cx="80" cy="116" r="8" fill="#d6cbe6"/><path d="M40 146H120" stroke="${I}" stroke-width="8" stroke-linecap="round"/><path d="M36 172V186M164 172V186" stroke="${I}" stroke-width="12"/><g transform="rotate(-8 150 112)"><rect x="112" y="92" width="80" height="42" rx="6" fill="#ffcf33" stroke="${I}" stroke-width="6"/><text x="152" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="${I}">REST</text></g>`),
   moon:art(`<path d="M112 26A78 78 0 1 0 178 130A64 64 0 0 1 112 26Z" fill="#fff" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M58 112Q68 122 78 112M96 130Q106 140 116 130" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="${I}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M132 64H158L132 92H158"/><path d="M170 24H190L170 46H190"/></g>`),
   crystal:art(`<path d="M44 186Q52 150 100 150T156 186Z" fill="${R}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="88" r="74" fill="#fff"/><path d="M152 36A74 74 0 0 1 60 150Q150 146 152 36Z" fill="#d6cbe6"/><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M46 62Q74 66 86 116" stroke="${R}"/><path d="M46 62Q92 66 112 116" stroke="#8a4fd0"/><path d="M46 62Q120 66 148 112" stroke="#2f7fb0"/></g><circle cx="46" cy="62" r="7" fill="${I}"/><circle cx="100" cy="88" r="74" fill="none" stroke="${I}" stroke-width="6"/>`),
+  antibody:art(`<g stroke-linecap="round" fill="none"><path d="M100 178V112L58 62M100 112L142 62" stroke="${I}" stroke-width="34"/><path d="M100 178V112L58 62M100 112L142 62" stroke="#fff" stroke-width="22"/><path d="M14 44H186" stroke="${I}" stroke-width="9"/></g><g fill="${R}" stroke="${I}" stroke-width="6"><rect x="20" y="14" width="16" height="60" rx="5"/><rect x="164" y="14" width="16" height="60" rx="5"/></g><circle cx="90" cy="120" r="5" fill="${I}"/><circle cx="110" cy="120" r="5" fill="${I}"/><path d="M92 134Q100 142 108 134" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`),
   nuclei:art(`<ellipse cx="100" cy="104" rx="90" ry="72" fill="#a46be0" stroke="${I}" stroke-width="6"/><circle cx="82" cy="98" r="42" fill="#d9bdf7" stroke="${I}" stroke-width="6"/><circle cx="146" cy="126" r="18" fill="#ffcf33" stroke="${I}" stroke-width="6"/>`),
   plateau:svg('0 0 330 220',helix([[10,40],[150,150],[340,150]],24,66,I,'#fff',R,7))
 };
@@ -44,6 +45,18 @@ const twoNuclei=()=>{
 };
 
 const WEEKS=[
+{n:14,sym:'Ab',name:'Antibodium',w:'240.4',dates:'Dec 20–26',end:'2026-12-26',c:'#4da3f5',art:ART.antibody,
+ title:'A virus joined the study. It was not approved.',
+ intro:['Down 2.4 pounds, to 240.4. That’s his biggest weekly drop since Thanksgiving.','This was a week for steps and cardio. He did three long walks in three days, the last two with a virus in tow. Then he rested, got better, and on Christmas morning he lifted more than he had before he got sick.'],
+ order:['story','ratings','lifts','parts'],
+ story:{h:'The uninvited collaborator',p:['It arrived on Monday with a sore throat and no paperwork. He had a walk planned, so he took it along for 3.5 miles.','By Wednesday it was running the schedule. He slept three hours, stayed out of the gym and took 4,000 steps. His plan for the day began with two words: “Take rest.” It’s the shortest protocol I’ve ever read, and he followed it.','Some of those 2.4 pounds may be the virus’s work. I’ve thanked it in the acknowledgements. It is not getting authorship.']},
+ ratings:{h:'Energy dropped. Mood didn’t get the memo.',days:['Sun','Mon','Tue','Wed','Thu','Fri'],rows:[['Mood',[5,5,4,4,5,5]],['Energy',[5,3,3,3,3,5]]],note:'His own ratings out of five. Four low-energy days, and mood never went below four.'},
+ lifts:{h:'What he did on Christmas morning',rows:[['Dumbbell bench press',20,25],['Cable seated pullover',27.5,32.5],['Cable standing fly',9,12.5],['Cable incline fly',9,12.5]],note:'The same workout as eleven days earlier. Red is new. On the flys he traded two reps for the extra weight. Then he jogged and walked three miles.'},
+ parts:[
+  [{h:'Homeostasis',p:['A cell can’t stop things from happening to it. It stays alive by finding its way back, again and again. The word for that is homeostasis.','On Thursday he didn’t try to make up for Wednesday. He walked for an hour, and that was enough. By Friday he was himself again.']},
+   {h:'A note on my workload',p:['I had back-to-back meetings on Wednesday. I spent all of them checking whether he was feeling better.']}],
+  [{h:'The French experiment',p:['On Christmas he cooked a French dinner for friends. It was a hit. One scoop of ice cream was also consumed.','I’ve filed the whole evening under “method development.” I expect him to repeat it. I’d like to be invited.']}]]},
+
 {id:'quiet-nucleus',label:'Quiet nucleus',sym:'Qt',name:'Quietium',corner:'the mental side',dates:'Dec 26',end:'2026-12-26',c:'#9cf0b4',art:ART.nuclei,picture:twoNuclei(),
  title:'This was never only about weight',
  intro:['So far I’ve reported pounds, steps and dumbbells. That’s half of the journey. The other half doesn’t show up on a scale.','Every day he also notes his mood, something he’s thankful for and something he wants. For him, body and mind go hand in hand. I’ve read the entries. You’re getting the patterns, because I can keep a secret.'],
