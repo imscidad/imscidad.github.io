@@ -6,8 +6,8 @@ $('#blocks').innerHTML=`<g fill="#241738" font-family="Rubik,sans-serif"><path d
 +block(20,352,'#86cdf5','#b9e4fb','#559fca','Sci','Scientist',108)+block(262,352,'#fff','#fff','#cdc3da','Dad','Dad',88)
 +block(136,132,'#ff7059','#ff9d8c','#cf4630','Im','Immigrant',118)
 +`<g transform="translate(262 18)"><path d="M-14 6V42L-44 92Q-50 104-36 104H36Q50 104 44 92L14 42V6Z" fill="#fff" opacity=".85"/><path d="M-28 66H28L44 92Q50 104 36 104H-36Q-50 104-44 92Z" fill="#8a4fd0"/><path d="M8 66H28L44 92Q50 104 36 104H20Q30 92 8 66Z" fill="#6a35ab"/><rect x="-20" y="0" width="40" height="9" rx="4" fill="#241738"/><circle cx="-12" cy="84" r="6" fill="#d9bdf7"/><circle cx="6" cy="76" r="4" fill="#d9bdf7"/><circle cx="2" cy="52" r="4" fill="#8a4fd0"/></g></g>`;
-/* Weekly posts have a number n. Other posts have an id and a corner label instead, and can set their own label. */
-const slug=e=>e.id||'week-'+e.n,label=e=>e.n?'Week '+e.n:e.label||'Bonus';
+/* Weekly posts have a number n. Other posts have an id and a corner label instead, and the name of their series as a label. */
+const slug=e=>e.id||'week-'+e.n,label=e=>e.n?'Week '+e.n:e.label;
 const link=(w,t)=>w?`<a href="#${slug(w)}">${t(label(w))}</a>`:'<span></span>';
 const face=e=>`${e.art}<div><span>${label(e)}</span><span>${e.corner||(e.w?e.w+' lb':'no weigh-in')}</span></div><b>${e.sym}</b><strong>${e.name}</strong><span>${e.dates}</span>`;
 const paras=a=>a.map(t=>`<p>${t}</p>`).join('');
