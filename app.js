@@ -12,7 +12,7 @@ const link=(w,t)=>w?`<a href="#${slug(w)}">${t(label(w))}</a>`:'<span></span>';
 const face=e=>`${e.art}<div><span>${label(e)}</span><span>${e.corner||(e.w?e.w+' lb':'no weigh-in')}</span></div><b>${e.sym}</b><strong>${e.name}</strong><span>${e.dates}</span>`;
 const paras=a=>a.map(t=>`<p>${t}</p>`).join('');
 
-$('#me').innerHTML=tetra(true);
+$('#me').innerHTML=ted(true);
 $('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="#${slug(e)}">${face(e)}</a></li>`).join('');
 
 /* Steps as bands on a gel. A null day leaves an empty lane. */
@@ -73,7 +73,7 @@ const post=e=>{
   <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
   <main>
     <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
-    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Tetra is an AI. Any resemblance to a real single-celled organism is entirely intentional.</p></footer>
+    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional.</p></footer>
   </main>`;
   ro.disconnect();if(strip)ro.observe($('#strip'));
 };
