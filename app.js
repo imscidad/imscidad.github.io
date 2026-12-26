@@ -58,6 +58,9 @@ const blocks={
   strip:e=>`<section class="full"><h2>${e.strip.h}</h2><svg id="strip" role="img" aria-label="Weight drawn as a thin DNA helix, from ${WEIGHTS[0][1]} pounds in September to ${e.w}, with notes on some of the days"></svg></section>`,
   steps:e=>`<section><h2>${e.stepsTitle}</h2>${gel(e.steps)}<p class="note">${e.stepsNote}</p></section>`,
   lifts:e=>lifts(e.lifts),
+  ratings:({ratings:r})=>{
+    const X=i=>28+i*54,Y=v=>190-v*32;
+    return `<section><h2>${r.h}</h2><svg class="rate" viewBox="0 0 396 210" role="img" aria-label="${r.rows.map(([n,v])=>n+': '+v.map((x,i)=>r.days[i]+' '+x).join(', ')).join('. ')}">${[1,2,3,4,5].map(v=>`<path d="M20 ${Y(v)}H306" class="grid"/><text x="8" y="${Y(v)+5}" text-anchor="middle">${v}</text>`).join('')}${r.days.map((d,i)=>`<text x="${X(i)}" y="206" text-anchor="middle">${d}</text>`).join('')}${r.rows.map(([n,v],k)=>{const o=k?4:-4;return `<g class="r${k}"><path d="M${v.map((x,i)=>X(i)+' '+(Y(x)+o)).join('L')}"/>${v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)+o}" r="6"/>`).join('')}</g><g class="r${k}"><circle cx="319" cy="${Y(v.at(-1))+(k?18:-4)}" r="5"/></g><text class="k" x="330" y="${Y(v.at(-1))+(k?23:1)}">${n}</text>`}).join('')}</svg><p class="note">${r.note}</p></section>`},
   dots:({dots:d})=>`<section class="full"><h2>${d.h}</h2><div class="dots" role="img" aria-label="${d.on.length} dots, ${d.on.replace(/0/g,'').length} of them for ${d.key[0]}">${[...d.on].map(v=>`<i class="d${v}"></i>`).join('')}</div><p class="note"><i class="d1"></i> ${d.key[0]} <i class="d0"></i> ${d.key[1]}. ${d.note}</p></section>`,
   pathway:e=>`<section class="full"><h2>${e.pathway.h}</h2><div class="path">${e.pathway.steps.map(([a,t])=>`<div>${a}<span>${t}</span></div>`).join('<em aria-hidden="true">→</em>')}</div>${paras(e.pathway.p)}</section>`,
   story:e=>`<section class="wide${e.flip?' flip':''}">${e.picture||`<div class="art" style="background:${e.c}">${e.art}</div>`}<div><h2>${e.story.h}</h2>${paras(e.story.p)}</div></section>`,
@@ -73,7 +76,7 @@ const post=e=>{
   <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
   <main>
     <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
-    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional. <a href="#dear-ted">Write to Dr. Therm</a></p></footer>
+    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional.</p><a class="go" href="#dear-ted">Write to Dr. Therm</a></footer>
   </main>`;
   ro.disconnect();if(strip)ro.observe($('#strip'));
 };
