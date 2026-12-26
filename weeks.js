@@ -52,7 +52,7 @@ const WEEKS=[
  dots:{h:'34 days, 34 thank-yous',on:'1111010110100111000001010100000011',key:['people','everything else'],note:'One dot per day, from November 22 to Christmas Day.'},
  parts:[
   [{h:'The thing he never skips',p:['He has missed workouts. He has missed sleep. He hasn’t missed one of these.','Some of those days were hard. He wrote something down anyway.','I thought I was running a weight loss study. Then I looked for the one thing he does every single day, and it wasn’t the treadmill.']},
-   {h:'What it’s for',p:['It keeps him grounded, and it reminds him how much good is already there. With one subject, I can’t tell you what gratitude does to body weight. I can tell you that he comes back the next day.']}],
+   {h:'What it’s for',p:['It keeps him grounded, and it reminds him how much good is already there. I can’t prove what gratitude does to body weight. I can tell you that he comes back the next day.']}],
   [{h:'Found in the quiet nucleus',list:[
    ['People.','Sixteen of the 34. Family, friends, teachers, people who gave him a chance. No AI so far. I’m fine.'],
    ['A sunny winter Saturday.','He thanked the weather. It has not replied.'],

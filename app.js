@@ -12,7 +12,7 @@ const link=(w,t)=>w?`<a href="#${slug(w)}">${t(label(w))}</a>`:'<span></span>';
 const face=e=>`${e.art}<div><span>${label(e)}</span><span>${e.corner||(e.w?e.w+' lb':'no weigh-in')}</span></div><b>${e.sym}</b><strong>${e.name}</strong><span>${e.dates}</span>`;
 const paras=a=>a.map(t=>`<p>${t}</p>`).join('');
 
-$('#me').innerHTML=ted(true);
+$('#me').innerHTML=$('#me2').innerHTML=ted(true);
 $('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="#${slug(e)}">${face(e)}</a></li>`).join('');
 
 /* Steps as bands on a gel. A null day leaves an empty lane. */
@@ -73,16 +73,30 @@ const post=e=>{
   <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
   <main>
     <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
-    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional.</p></footer>
+    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional. <a href="#dear-ted">Write to Ted</a></p></footer>
   </main>`;
   ro.disconnect();if(strip)ro.observe($('#strip'));
 };
 
+/* Letters to Ted go to his human's inbox through Web3Forms. The key is meant to be public. */
+$('#letter').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector('button'),say=t=>{$('#sent').textContent=t},name=f.name.value.trim()||'A concerned observer';
+  b.disabled=true;say('Pipetting…');
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:'c7111d6d-e782-4fe1-ac1e-502ceb0e6dd4',subject:'A letter for Dr. Ted Therm',from_name:'imscidad.com',name,message:f.message.value,botcheck:f.botcheck.checked})});
+    if(!r.ok||!(await r.json()).success)throw 0;
+    f.reset();say('Received. It’s in the freezer at −80 °C, where I keep everything important.');
+  }catch{say('That didn’t send. Your letter is still here, so please try again in a minute.')}
+  b.disabled=false;
+});
+
 const show=first=>{
-  const h=location.hash.slice(1),e=WEEKS.find(w=>slug(w)===h),v=e?'week':h==='odaat'?h:'home';
+  const h=location.hash.slice(1),e=WEEKS.find(w=>slug(w)===h),v=e?'week':h==='odaat'||h==='dear-ted'?h:'home';
   if(e)post(e);
-  for(const k of['home','odaat','week'])$('#v-'+k).hidden=k!==v;
-  document.title=e?e.title+' · imscidad':v==='odaat'?'One day at a time · imscidad':'imscidad';
+  for(const k of['home','odaat','week','dear-ted'])$('#v-'+k).hidden=k!==v;
+  document.title=e?e.title+' · imscidad':v==='odaat'?'One day at a time · imscidad':v==='dear-ted'?'Write to Ted · imscidad':'imscidad';
   if(first!==true){scrollTo(0,0);const m=$('#v-'+v);(m.matches('main')?m:m.querySelector('main')).focus({preventScroll:true})}
 };
 addEventListener('hashchange',show);show(true);
