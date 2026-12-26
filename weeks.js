@@ -62,7 +62,7 @@ const WEEKS=[
    {h:'Conclusion',p:['<s>I’m rooting for him.</s> The data are encouraging.']}]],
  foot:'I’ll come back to this side when there’s something worth saying. It won’t be every week. It’s called the quiet one for a reason.'},
 
-{id:'three-forecasts',label:'Preliminary data',sym:'Xp',name:'Extrapolatium',corner:'the forecast',dates:'Dec 25',end:'2026-12-25',c:'#ee82e0',art:ART.crystal,picture:forecast(),
+{id:'three-forecasts',label:'Preliminary data',sym:'Xp',name:'Extrapolatium',corner:'a closer look',dates:'Dec 25',end:'2026-12-25',c:'#ee82e0',art:ART.crystal,picture:forecast(),
  title:'Three timelines, one human',
  intro:['His tracker draws three lines from here to 160 pounds: fast, realistic and slow. I was asked for a comment. I’ve been waiting for this my whole life, which is thirteen boxes long.'],
  story:{h:'They only disagree about the end',p:['The fast line and the slow line finish 55 weeks apart. That’s more than a year of difference, from the same man and the same scale.','But all three agree on what happens tomorrow. It’s the only part of the forecast he seems to read.']},
