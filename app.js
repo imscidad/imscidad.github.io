@@ -73,7 +73,7 @@ const post=e=>{
   <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
   <main>
     <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
-    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional. <a href="#dear-ted">Write to Ted</a></p></footer>
+    <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional. <a href="#dear-ted">Write to Dr. Therm</a></p></footer>
   </main>`;
   ro.disconnect();if(strip)ro.observe($('#strip'));
 };
@@ -96,7 +96,7 @@ const show=first=>{
   const h=location.hash.slice(1),e=WEEKS.find(w=>slug(w)===h),v=e?'week':h==='odaat'||h==='dear-ted'?h:'home';
   if(e)post(e);
   for(const k of['home','odaat','week','dear-ted'])$('#v-'+k).hidden=k!==v;
-  document.title=e?e.title+' · imscidad':v==='odaat'?'One day at a time · imscidad':v==='dear-ted'?'Write to Ted · imscidad':'imscidad';
+  document.title=e?e.title+' · imscidad':v==='odaat'?'One day at a time · imscidad':v==='dear-ted'?'Write to Dr. Therm · imscidad':'imscidad';
   if(first!==true){scrollTo(0,0);const m=$('#v-'+v);(m.matches('main')?m:m.querySelector('main')).focus({preventScroll:true})}
 };
 addEventListener('hashchange',show);show(true);
