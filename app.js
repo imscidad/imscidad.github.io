@@ -2,10 +2,46 @@
 const $=s=>document.querySelector(s);
 /* The home page: three toy blocks and a flask. */
 const block=(x,y,c,top,side,sym,name,size)=>`<g transform="translate(${x} ${y})"><path d="M0 0L38-34H258L220 0Z" fill="${top}"/><path d="M220 0L258-34V186L220 220Z" fill="${side}"/><rect width="220" height="220" fill="${c}"/><rect x="13" y="13" width="194" height="194" rx="8" fill="none" stroke="#241738" stroke-width="3" opacity=".28"/><text x="28" y="136" font-size="${size}" font-weight="700" letter-spacing="-4">${sym}</text><text x="30" y="184" font-size="26" font-weight="500">${name}</text></g>`;
+const flask=`<g transform="translate(262 18)"><path d="M-14 6V42L-44 92Q-50 104-36 104H36Q50 104 44 92L14 42V6Z" fill="#fff" opacity=".85"/><path d="M-28 66H28L44 92Q50 104 36 104H-36Q-50 104-44 92Z" fill="#8a4fd0"/><path d="M8 66H28L44 92Q50 104 36 104H20Q30 92 8 66Z" fill="#6a35ab"/><rect x="-20" y="0" width="40" height="9" rx="4" fill="#241738"/><circle cx="-12" cy="84" r="6" fill="#d9bdf7"/><circle cx="6" cy="76" r="4" fill="#d9bdf7"/><circle cx="2" cy="52" r="4" fill="#8a4fd0"/></g>`;
 $('#blocks').innerHTML=`<g fill="#241738" font-family="Rubik,sans-serif"><path d="M20 572H500L560 520V548L516 588H40Z" style="fill:var(--shade)"/>`
 +block(20,352,'#86cdf5','#b9e4fb','#559fca','Sci','Scientist',108)+block(262,352,'#fff','#fff','#cdc3da','Dad','Dad',88)
 +block(136,132,'#ff7059','#ff9d8c','#cf4630','Im','Immigrant',118)
-+`<g transform="translate(262 18)"><path d="M-14 6V42L-44 92Q-50 104-36 104H36Q50 104 44 92L14 42V6Z" fill="#fff" opacity=".85"/><path d="M-28 66H28L44 92Q50 104 36 104H-36Q-50 104-44 92Z" fill="#8a4fd0"/><path d="M8 66H28L44 92Q50 104 36 104H20Q30 92 8 66Z" fill="#6a35ab"/><rect x="-20" y="0" width="40" height="9" rx="4" fill="#241738"/><circle cx="-12" cy="84" r="6" fill="#d9bdf7"/><circle cx="6" cy="76" r="4" fill="#d9bdf7"/><circle cx="2" cy="52" r="4" fill="#8a4fd0"/></g></g>`;
++flask+'</g>';
+/* The "Make your own" page. Its three blocks are the tool's three pages. */
+$('#pages').innerHTML=`<g fill="#241738" font-family="Rubik,sans-serif"><path d="M20 572H500L560 520V548L516 588H40Z" style="fill:var(--shade)"/>`
++block(20,352,'#9cf0b4','#c9f8d6','#5fbf7c','Rf','Reflect',108)+block(262,352,'#fff','#fff','#cdc3da','Pn','Plan',108)
++block(136,132,'#ff9ec4','#ffc4dc','#d56a96','Td','Today',118)+flask+'</g>';
+$('#ptext').innerHTML=PROMPT.split('\n\n').map(p=>{
+  const L=p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n'),list=(re,tag)=>L.some(l=>re.test(l))&&L.filter(l=>!re.test(l)).map(l=>`<p>${l}</p>`).join('')+`<${tag}>${L.filter(l=>re.test(l)).map(l=>`<li>${l.replace(re,'')}</li>`).join('')}</${tag}>`;
+  return list(/^- /,'ul')||list(/^\d+\. /,'ol')||`<p>${L.join('<br>')}</p>`;
+}).join('');
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{
+  const old='Copy the prompt';
+  try{await navigator.clipboard.writeText(PROMPT);b.textContent='Copied'}
+  catch{$('#prompt').scrollIntoView();getSelection().selectAllChildren($('#ptext'));b.textContent='Selected. Please copy it.'}
+  setTimeout(()=>b.textContent=old,4000);
+});
+for(const b of document.querySelectorAll('[data-to]'))b.addEventListener('click',()=>$('#'+b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+/* Pictures of the tool, with an arrow from each note. */
+for(const el of document.querySelectorAll('[data-tour]')){
+  const id=el.dataset.tour,{h,notes}=TOUR[id];
+  el.innerHTML=`<div class="shot"><img src="tour-${id}.webp" width="390" height="${h}" alt="The ${id} page of the tool">${notes.map(([x,y],i)=>`<b aria-hidden="true" style="left:${x<195?0:100}%;top:${y/h*100}%">${i+1}</b>`).join('')}</div><ol>${notes.map(([x,,t])=>`<li class="${x<195?'left':'right'}">${t}</li>`).join('')}</ol><svg aria-hidden="true"></svg>`;
+  const [shot,list,svg]=el.children;
+  const draw=()=>{
+    const o=el.getBoundingClientRect(),p=shot.firstChild.getBoundingClientRect(),k=p.width/390;if(!k)return;
+    /* Notes stay level with their arrows unless they would overlap the one above. */
+    const end={left:0,right:0};
+    svg.innerHTML=getComputedStyle(svg).display==='none'?'':notes.map(([x,y],i)=>{
+      const n=list.children[i],s=n.className,X=p.left-o.left+x*k,Y=p.top-o.top+y*k,t=Math.max(end[s],Y-n.offsetHeight/2);
+      n.style.top=t+'px';end[s]=t+n.offsetHeight+16;
+      const r=n.getBoundingClientRect(),sx=(s==='left'?r.right+6:r.left-6)-o.left,sy=t+r.height/2,cx=(sx+X)/2,cy=(sy+Y)/2-16;
+      const g=Math.atan2(Y-cy,X-cx),w=q=>`${X-12*Math.cos(g+q)} ${Y-12*Math.sin(g+q)}`;
+      return `<path d="M${sx} ${sy}Q${cx} ${cy} ${X} ${Y}M${w(.5)}L${X} ${Y}L${w(-.5)}"/>`;
+    }).join('');
+  };
+  new ResizeObserver(draw).observe(el);document.fonts?.ready.then(draw);
+}
+
 /* Weekly posts have a number n. Other posts have an id and a corner label instead, and the name of their series as a label. */
 const slug=e=>e.id||'week-'+e.n,label=e=>e.n?'Week '+e.n:e.label;
 const link=(w,t)=>w?`<a href="#${slug(w)}">${t(label(w))}</a>`:'<span></span>';
@@ -70,36 +106,44 @@ const post=e=>{
   const i=WEEKS.indexOf(e);
   strip=e.strip?{points:WEIGHTS.filter(p=>p[0]<=e.end),notes:e.strip.notes}:null;
   $('#v-week').innerHTML=`<main tabindex="-1">
-    <nav><a href="#home">imscidad</a><a href="#odaat">One day at a time</a></nav>
+    <nav><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a></nav>
     <div class="hero"><div class="box" style="background:${e.c}">${face(e)}</div><div><h1>${e.title}</h1>${paras(e.intro)}${change(e)}</div></div>
   </main>
   <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
   <main>
-    <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#odaat">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
+    <div class="pager">${link(WEEKS[i+1],t=>'← '+t)}<a href="#something-i-do">All weeks</a>${link(WEEKS[i-1],t=>t+' →')}</div>
     <footer>${e.foot?`<p>${e.foot}</p>`:''}<p>Dr. Ted Therm is an AI. Any resemblance to a real single-celled organism is entirely intentional.</p><a class="go" href="#dear-ted">Write to Dr. Therm</a></footer>
   </main>`;
   ro.disconnect();if(strip)ro.observe($('#strip'));
 };
 
-/* Letters to Ted go to his human's inbox through Web3Forms. The key is meant to be public. */
-$('#letter').addEventListener('submit',async ev=>{
+/* Letters go to the same inbox through Web3Forms. The key is meant to be public. */
+const mail=(form,subject,nobody,say)=>form.addEventListener('submit',async ev=>{
   ev.preventDefault();
-  const f=ev.target,b=f.querySelector('button'),say=t=>{$('#sent').textContent=t},name=f.name.value.trim()||'A concerned observer';
-  b.disabled=true;say('Pipetting…');
+  const f=form.elements,b=form.querySelector('button'),tell=t=>{form.querySelector('.note').textContent=t},email=f.email?.value.trim();
+  b.disabled=true;tell(say.wait);
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:'c7111d6d-e782-4fe1-ac1e-502ceb0e6dd4',subject:'A letter for Dr. Ted Therm',from_name:'imscidad.com',name,message:f.message.value,botcheck:f.botcheck.checked})});
+      body:JSON.stringify({access_key:'c7111d6d-e782-4fe1-ac1e-502ceb0e6dd4',subject,from_name:'imscidad.com',name:f.name.value.trim()||nobody,...(email?{email}:{}),message:f.message.value,botcheck:f.botcheck.checked})});
     if(!r.ok||!(await r.json()).success)throw 0;
-    f.reset();say('Received. It’s in the freezer at −80 °C, where I keep everything important.');
-  }catch{say('That didn’t send. Your letter is still here, so please try again in a minute.')}
+    form.reset();tell(say.done);
+  }catch{tell('That didn’t send. Your letter is still here, so please try again in a minute.')}
   b.disabled=false;
 });
+mail($('#letter'),'A letter for Dr. Ted Therm','A concerned observer',{wait:'Pipetting…',done:'Received. It’s in the freezer at −80 °C, where I keep everything important.'});
+mail($('#tell'),'A letter for imscidad','Someone who did not leave a name',{wait:'Sending…',done:'Thank you. Your message was sent.'});
 
+const TITLES={'something-i-do':'Something I Do','dear-ted':'Write to Dr. Therm','make-your-own':'Make your own','let-me-know':'Let me know',novel:'An example: writing a novel'};
+/* The updates page used to be #odaat, so old links still open it. */
 const show=first=>{
-  const h=location.hash.slice(1),e=WEEKS.find(w=>slug(w)===h),v=e?'week':h==='odaat'||h==='dear-ted'?h:'home';
+  const a=location.hash.slice(1),h=a==='odaat'?'something-i-do':a,e=WEEKS.find(w=>slug(w)===h),v=e?'week':TITLES[h]?h:'home';
   if(e)post(e);
-  for(const k of['home','odaat','week','dear-ted'])$('#v-'+k).hidden=k!==v;
-  document.title=e?e.title+' · imscidad':v==='odaat'?'One day at a time · imscidad':v==='dear-ted'?'Write to Dr. Therm · imscidad':'imscidad';
+  for(const k of['home','week',...Object.keys(TITLES)])$('#v-'+k).hidden=k!==v;
+  document.title=e||TITLES[v]?(e?e.title:TITLES[v])+' · imscidad':'imscidad';
+  /* The example loads when it is opened, and starts over each time. */
+  $('#v-novel iframe')?.remove();
+  if(v==='novel')$('#v-novel').insertAdjacentHTML('beforeend','<iframe src="novel.html" title="An example: writing a novel"></iframe>');
+  $('.copy').hidden=v==='novel';
   if(first!==true){scrollTo(0,0);const m=$('#v-'+v);(m.matches('main')?m:m.querySelector('main')).focus({preventScroll:true})}
 };
 addEventListener('hashchange',show);show(true);

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>An example: writing a novel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Besley:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1d);--ink:light-dark(#1c1b1a,#f3f1ec);--soft:light-dark(#5c5852,#b5b0a7);--line:light-dark(#d9d5cc,#45434a);--card:light-dark(#f6f4ef,#28272b);--sun:light-dark(#ffcb2e,#e9b41c);--on:#1c1b1a;--pink:light-dark(#d8345f,#ff8aa6);--pick:light-dark(#1c1b1a,#ffcb2e);--onpick:light-dark(#fff,#1c1b1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Besley,Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,6vw,50px)}h2{font-size:24px;margin-bottom:14px}h3{font-size:18px}
+p{margin:0 0 10px;max-width:66ch}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--sun);color:var(--on);padding-top:26px;overflow:hidden}
+header p{font-size:18px;margin:10px 0 0}
+#pencil{display:block;width:100%;height:58px;margin-top:22px}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:2px solid var(--ink)}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;margin:auto}
+nav a{display:grid;place-items:center;min-height:60px;color:var(--ink);text-decoration:none;font-weight:700}
+nav a[aria-current]{background:var(--sun);color:var(--on)}
+main{padding-block:28px 40px}
+.two{display:grid;gap:36px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px}}
+section+section{margin-top:36px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{min-height:48px;padding:10px 18px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:700}
+button.on,button.main{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
+button.txt{border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input,textarea{width:100%;font-size:17px;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{field-sizing:content;min-height:76px;resize:vertical;display:block}
+label,.q{display:block;font-weight:700;margin:18px 0 6px}
+.hint{color:var(--soft);font-size:15px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 auto}@media(max-width:480px){.row button{padding-inline:8px;font-size:16px}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tick{display:flex;align-items:center;gap:14px;margin:0;padding:12px 0;min-height:52px;border-bottom:1px solid var(--line);font-weight:400;cursor:pointer}
+.tick input{width:28px;height:28px;flex:none;accent-color:var(--pink);margin:0}
+.last{background:var(--card);border-radius:10px;padding:16px 18px;margin:18px 0}
+.last p:last-child{margin:0}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px}
+.five button{padding:0}
+.ends{display:flex;justify-content:space-between;max-width:420px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px;text-align:center;font-size:14px}
+.week b{flex:1}.week i{display:flex;flex-direction:column;gap:3px;overflow:hidden;height:64px;border-radius:6px;background:var(--card);margin-bottom:4px}
+.week .k{background:var(--c)}.week .h{background:linear-gradient(to top,var(--c) 50%,var(--card) 50%)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin-bottom:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px}
+.also{border-top:2px solid var(--ink);margin-top:28px;padding-top:18px}.day{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.day button{background:none;border-color:var(--on);color:var(--on);min-height:44px;padding:6px 14px}.day button[disabled]{display:none}
+.entry{border-top:2px solid var(--ink);padding:18px 0}
+.entry dl{margin:8px 0 0}.entry dt{font-weight:700;margin-top:8px}.entry dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:2px solid var(--line);padding:6px 0}
+summary{cursor:pointer;padding:12px 0;min-height:48px}
+summary b{font-family:Besley,Georgia,serif;font-size:19px}summary span{display:block;color:var(--soft)}
+.nextup{color:var(--pink);font-weight:700}
+#chart{width:100%;height:280px;display:block}
+.nums{list-style:none;padding:0;margin:14px 0}.nums li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+#say{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 16px;z-index:6;display:flex;gap:14px;align-items:center;max-width:92vw}
+#say:empty{display:none}#say button{color:inherit;min-height:36px;padding:4px 0}
+footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-block:18px}
+</style></head><body>
+<header><div class="w"><h1 id="ttl">Today</h1><p id="sub"></p><div class="day" id="dy"></div></div>
+<svg id="pencil" viewBox="0 0 1200 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g><path d="M-900 8H1010V22H-900Z" fill="#f08a24"/><path d="M-900 22H1010V38H-900Z" fill="#e0701a"/><path d="M-900 38H1010V50H-900Z" fill="#b9540f"/>
+<path d="M1010 8 1118 26V32L1010 50Q1022 43 1010 38 1024 30 1010 22 1022 14 1010 8Z" fill="#f4d9ac"/><path d="M1010 38Q1022 43 1010 50L1118 32V29Z" fill="#d9b57e"/><path d="M1092 21.600 1132 29 1092 36.400Q1098 29 1092 21.600Z" fill="#1c1b1a"/></g></svg></header>
+<main class="w" id="m"></main>
+<footer class="w"><p>This is an example. The writer, the novel and the entries are made up. You can change anything here. Nothing you type is saved, and the example starts over when you open it again.</p></footer>
+<nav><div id="n"></div></nav><div id="say" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=(s,o)=>dt(s).toLocaleDateString('en-US',o),long=s=>fmt(s,{weekday:'long',month:'long',day:'numeric'}),short=s=>fmt(s,{month:'short',day:'numeric'});
+const num=n=>Number(n).toLocaleString('en-US'),has=v=>v!=null&&v!=='';
+const COL=['#f08a24','#2f7fd6','#d8345f','#2c9c74','#8a5cc7','#8d7b68'];
+const PAGES={today:'Today',reflect:'Reflect',plan:'Plan',progress:'Progress'};
+const RQ=[['Morning',[['thankful','What are you thankful for?'],['want','What do you want?'],['willdo','What will you do today?']]],['Evening',[['bother','What is bothering you today?'],['score','How was your day, from 1 to 5?']]]];
+let docs={},ready=false,col=null,dl=null,T=iso(new Date()),C=T,shown=8,open=new Set(),draft={v:'',d:''},msgT;
+const dirty=new Map(),busy=new Set(),timers={};
+const plan=()=>docs.plan||{goal:'',sessions:[],notes:''},day=d=>docs['day-'+d]||{},days=()=>Object.keys(docs).filter(k=>k.startsWith('day-')).map(k=>k.slice(4)).sort();
+const nums=()=>Object.entries(docs).filter(([k])=>k.startsWith('num-')).map(([k,v])=>({k,...v})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.k<b.k?-1:1);
+const worked=e=>e.kind!=='rest'&&!!(e.status||has(e.min)||has(e.count)||e.steps?.length||e.work);
+const extras=e=>e.kind==='rest'?[]:e.extra||[],acts=e=>[...(worked(e)?[e]:[]),...extras(e)];
+const adds=()=>new Set(plan().sessions.filter(s=>s.adds&&s.count).map(s=>s.count)),dayAdds=d=>{const L=adds();return acts(day(d)).reduce((a,e)=>a+(L.has(e.countLabel)?+e.count||0:0),0)};
+// A number typed in on Progress replaces the total. Words recorded after it are added to it.
+function series(){const N=nums(),out=[];let tot=0;for(const d of[...new Set([...days(),...N.map(n=>n.date)])].sort()){const w=dayAdds(d),n=N.filter(n=>n.date===d).pop();if(n)tot=+n.value+(n.base==null?0:w-n.base);else if(w)tot+=w;else continue;out.push({date:d,value:tot})}return out}
+const names=()=>[...new Set(plan().sessions.map(s=>s.name))],color=n=>COL[Math.max(0,names().indexOf(n))%COL.length];
+// The plan is a list that repeats. A day with no work on it leaves the place in the list where it was.
+function nextIdx(before){const S=plan().sessions;let p=0;for(const d of days()){if(d>=before)break;const e=day(d);if(!worked(e))continue;let i=S.findIndex(s=>s.id===e.psid);if(i<0)i=e.pidx??p;p=i+1}return S.length?p%S.length:-1}
+const planned=(D=C)=>{const S=plan().sessions,e=day(D),i=S.findIndex(s=>s.id===e.psid);return i>=0&&worked(e)?i:nextIdx(D)};
+const current=()=>{const S=plan().sessions,e=day(C);return S.find(s=>s.id===e.sid)||S[planned()]};
+
+function say(t,undo){const b=$('say');if(t==='Saved'&&b.querySelector('button'))return;b.textContent=t;if(undo){const u=document.createElement('button');u.className='txt';u.textContent='Undo';u.onclick=()=>{undo();b.textContent=''};b.append(u)}clearTimeout(msgT);msgT=setTimeout(()=>b.textContent='',undo?8000:1500)}
+function put(id,v,now){if(v)docs[id]=v;else delete docs[id];dirty.set(id,v);clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),now?0:600)}
+async function flush(id,again){if(busy.has(id)||!dirty.has(id)||!col)return;const v=dirty.get(id);busy.add(id);let ok=true;
+ try{await(v?col.doc(id).set(JSON.parse(JSON.stringify(v))):col.doc(id).delete())}catch(e){ok=false;if(e?.code==='unavailable'&&!again)timers[id]=setTimeout(()=>flush(id,true),1500);else say('This change could not be saved. Please check your connection and change it again.')}
+ busy.delete(id);if(ok){if(dirty.get(id)===v){dirty.delete(id);say('Saved')}else flush(id)}}
+function setDay(o,now){put('day-'+C,{...day(C),date:C,...o},now)}
+function setWork(o,now){const S=plan().sessions,i=planned(),c=current();setDay({psid:S[i]?.id,pidx:i,sid:c?.id,sname:c?.name,countLabel:c?.count||'',...o},now)}
+
+const mk=n=>({sname:n,countLabel:plan().sessions.find(s=>s.name===n)?.count||'',status:'done'});
+function setX(i,o,now){setDay({extra:(day(C).extra||[]).map((x,j)=>j===i?{...x,...o}:x)},now);if($('wk'))$('wk').innerHTML=week()}
+const area=(f,v,l,h='')=>`<label for="${f}">${esc(l)}${h?` <span class="hint">${h}</span>`:''}</label><textarea id="${f}" data-f="${f}">${esc(v)}</textarea>`;
+const inp=(f,v,l)=>`<div><label for="${f}">${esc(l)}</label><input id="${f}" data-f="${f}" type="number" inputmode="decimal" min="0" step="any" value="${esc(v)}"></div>`;
+const five=(f,v,l,a,b)=>`<div class="q" id="q-${f}">${l}</div><div class="five" role="group" aria-labelledby="q-${f}">${[1,2,3,4,5].map(n=>`<button id="${f}${n}" data-five="${f}" data-n="${n}" aria-pressed="${v===n}" class="${v===n?'on':''}">${n}</button>`).join('')}</div><div class="ends hint"><span>${a}</span><span>${b}</span></div>`;
+const facts=e=>[has(e.min)&&num(e.min)+' minutes',has(e.count)&&num(e.count)+' '+(e.countLabel||'').toLowerCase()].filter(Boolean).join(', ');
+
+const V={
+today(){const now=C===T,e=day(C),s=current(),S=plan().sessions,k=e.kind||'normal';
+ if(!s)return`<h2>There is no plan yet</h2><p>Add the kinds of days you want to have, and the first one will show up here.</p><a href="#plan"><button class="main">Write my plan</button></a>`;
+ const lastD=days().filter(d=>d<C&&acts(day(d)).some(a=>a.sname===s.name)).pop(),l=lastD&&acts(day(lastD)).filter(a=>a.sname===s.name).pop(),after=S[(planned()+1)%S.length];
+ const kinds=[['normal','Full day'],['light','Lighter day'],['rest','Rest day']];
+ return`<div class="two"><div><section><h2>${k==='rest'?'Rest day':esc(s.name)}</h2>
+ <div class="row" role="group" aria-label="Kind of day">${kinds.map(([a,b])=>`<button id="k-${a}" data-kind="${a}" aria-pressed="${k===a}" class="${k===a?'on':''}">${b}</button>`).join('')}</div>
+ ${k==='rest'?`<p style="margin-top:18px">${now?`Nothing to do today. ${esc(S[planned()].name)} will be here when you come back.`:'This was a rest day.'}</p>`:`
+ <p style="margin-top:18px">${esc(k==='light'&&s.light?s.light:s.desc)}</p>
+ ${k==='light'&&s.light?'':s.steps.map((x,i)=>`<label class="tick"><input type="checkbox" id="st${i}" data-step="${esc(x)}" ${e.steps?.includes(x)?'checked':''}>${esc(x)}</label>`).join('')}
+ <label for="swap">${now?'Do something else today':'Change the activity'}</label><select id="swap" style="width:100%;margin-bottom:4px">${names().map(n=>`<option ${n===s.name?'selected':''}>${esc(n)}</option>`).join('')}</select>
+ ${l?`<div class="last"><h3>Last time, ${long(lastD)}</h3><p style="margin-top:6px">${esc(facts(l))}</p>${l.work?`<p>${esc(l.work)}</p>`:''}${l.next?`<p><b>Start next with:</b> ${esc(l.next)}</p>`:''}</div>`:''}
+ <div class="cols">${inp('min',e.min,'Minutes')}${s.count?inp('count',e.count,s.count):''}</div>
+ ${area('work',e.work,'What I worked on')}${area('next',e.next,'Where to start next time')}
+ <div class="row" style="margin-top:20px">${[['done','Done'],['part','I did part of it']].map(([a,b])=>`<button id="s-${a}" data-status="${a}" aria-pressed="${e.status===a}" class="${e.status===a?'on':''}">${b}</button>`).join('')}</div>
+ ${e.status?`<p style="margin-top:14px">${now?`That is recorded for today. Next in your plan: ${esc(after.name)}.`:'That is recorded for this day.'}</p>`:''}
+ ${(e.extra||[]).map((x,i)=>`<div class="also"><h3>Also done</h3><label for="xn${i}">Activity</label><select id="xn${i}" data-x="${i}" data-xf="sname" style="width:100%">${names().map(n=>`<option ${n===x.sname?'selected':''}>${esc(n)}</option>`).join('')}</select>
+ <div class="cols">${[['min','Minutes'],...(x.countLabel?[['count',x.countLabel]]:[])].map(([f,t])=>`<div><label for="x${f}${i}">${esc(t)}</label><input id="x${f}${i}" type="number" inputmode="decimal" min="0" step="any" data-x="${i}" data-xf="${f}" value="${esc(x[f])}"></div>`).join('')}</div>
+ ${[['work','What I worked on'],['next','Where to start next time']].map(([f,t])=>`<label for="x${f}${i}">${t}</label><textarea id="x${f}${i}" data-x="${i}" data-xf="${f}">${esc(x[f])}</textarea>`).join('')}<button class="txt" data-xr="${i}">Remove this activity</button></div>`).join('')}
+ <button id="addX" style="margin-top:20px;width:100%">Add another activity</button>`}
+ </section></div><div><section><h2>${now?'How you are today':'How you were'}</h2>${five('mood',e.mood,'Mood','Low','Good')}${five('energy',e.energy,'Energy','Tired','Full of energy')}
+ <div style="max-width:200px">${inp('sleep',e.sleep,'Hours of sleep')}</div>${area('note',e.note,'A short note')}</section><section><h2>Last 7 days</h2><div id="wk">${week()}</div></section></div></div>`},
+reflect(){const e=day(C);const past=days().filter(d=>d<T&&d!==C).reverse().filter(d=>{const x=day(d);return x.thankful||x.want||x.willdo||x.bother||x.score||x.note||worked(x)||extras(x).length||x.kind==='rest'});
+ return`<div class="two"><div>${RQ.map(([h,q])=>`<section><h2>${h}</h2>${q.map(([f,l])=>f==='score'?five(f,e.score,l,'Hard','Good'):area(f,e[f],l)).join('')}</section>`).join('')}<p class="hint" style="margin-top:16px">You can leave any of these blank.</p></div>
+ <div><h2>Past entries</h2>${past.slice(0,shown).map(entry).join('')||'<p>Your entries will be listed here from tomorrow.</p>'}${past.length>shown?'<button id="older">Show older entries</button>':''}</div></div>`},
+plan(){const p=plan();
+ return`<div class="two"><div><section><h2>My plan</h2><p>The list repeats from the top when it ends. It moves on after a day when you did some work. Extra activities do not move it.</p>
+ ${p.sessions.map((s,i)=>`<details data-id="${esc(s.id)}" ${open.has(s.id)?'open':''}><summary><b>${i+1}. ${esc(s.name)}</b>${i===planned(T)?` <em class="nextup" style="font-style:normal">Today</em>`:''}<span>${esc(s.desc)}</span></summary>
+ ${[['name','Name'],['desc','What to do'],['light','On a lighter day'],['count','What to count (optional)']].map(([f,l])=>`<label for="${f}-${s.id}">${l}</label><input id="${f}-${s.id}" data-s="${esc(s.id)}" data-pf="${f}" value="${esc(s[f])}">`).join('')}
+ <label class="tick" style="border:0"><input type="checkbox" id="adds-${s.id}" data-adds="${esc(s.id)}" ${s.adds?'checked':''}>Add this count to the total on Progress</label>
+ <label for="steps-${s.id}">Things to tick off <span class="hint">one on each line</span></label><textarea id="steps-${s.id}" data-s="${esc(s.id)}" data-pf="steps">${esc(s.steps.join('\n'))}</textarea>
+ <div class="row" style="margin:14px 0"><button data-mv="-1" data-id="${esc(s.id)}" ${i?'':'disabled'}>Move up</button><button data-mv="1" data-id="${esc(s.id)}" ${i<p.sessions.length-1?'':'disabled'}>Move down</button><button data-rm="${esc(s.id)}">Remove</button></div></details>`).join('')}
+ <button id="addS" class="main" style="margin-top:14px">Add to the plan</button></section></div>
+ <div><section><h2>My goal</h2><textarea id="goal" data-p="goal" aria-label="My goal">${esc(p.goal)}</textarea><label for="pnotes">Notes about the plan</label><textarea id="pnotes" data-p="notes">${esc(p.notes)}</textarea><p class="hint" style="margin-top:12px">Changing the plan does not change your past entries.</p></section>
+ <section><h2>The idea behind this</h2><p>Something I Do is about taking it one day at a time and being in the present. Control what you can control and, at least for the moment, try not to bother about things that are beyond your control. Do not worry too much about what you skipped or failed at yesterday. Look to today and try to make a little progress if you can. Start again tomorrow if today was difficult.</p></section>
+ ${dl?'<section><h2>Keep a copy</h2><button id="dl">Download everything</button></section>':''}</div></div>`},
+progress(){const N=nums(),P=series(),z=P[P.length-1];
+ return`<div class="two"><div><h2>${z?`${num(z.value)} words on ${short(z.date)}`:'No word count yet'}</h2>${P.length>1?'<svg id="chart" role="img" aria-label="Line chart of the total words in the draft"></svg>':'<p>The chart appears after two days with words.</p>'}<p style="margin-top:14px">The words you record on Today are added here for you.</p></div>
+ <div><section><h2>Correct the total</h2><p>If the draft has a different number of words, for example after a lot of cutting, enter the right total here.</p><label for="nv">Total words in the draft</label><input id="nv" type="number" inputmode="numeric" min="0" value="${esc(draft.v)}"><label for="nd">Date</label><input id="nd" type="date" max="${T}" value="${esc(draft.d||T)}"><button id="addN" class="main" style="margin-top:16px;width:100%">Save</button></section>
+ <section><h3>Totals you entered</h3><ul class="nums">${[...N].reverse().map(n=>`<li><span>${short(n.date)}</span><span>${num(n.value)}</span><button class="txt" data-dn="${esc(n.k)}" aria-label="Remove ${short(n.date)}">Remove</button></li>`).join('')}</ul></section></div></div>`}};
+
+function week(){const D=[6,5,4,3,2,1,0].map(n=>add(T,-n)),E=D.map(day),W=E.flatMap(acts),sum=f=>W.reduce((a,e)=>a+(+e[f]||0),0),avg=f=>{const v=E.map(e=>e[f]).filter(has).map(Number);return v.length?(v.reduce((a,b)=>a+b)/v.length).toFixed(1):null};
+ const c={};W.forEach(e=>{if(has(e.count)&&e.countLabel)c[e.countLabel]=(c[e.countLabel]||0)+ +e.count});const m=sum('min'),h=Math.floor(m/60);
+ const bits=[m&&`${h?h+(h>1?' hours ':' hour '):''}${m%60?m%60+' minutes':''}`.trim(),...Object.entries(c).map(([l,v])=>num(v)+' '+l.toLowerCase())].filter(Boolean),av=[['mood','mood'],['energy','energy'],['sleep','hours of sleep']].map(([f,l])=>avg(f)&&`${l} ${avg(f)}`).filter(Boolean);
+ return`<div class="week">${D.map((d,i)=>`<div title="${esc(long(d)+(acts(E[i]).length?': '+acts(E[i]).map(a=>a.sname).join(', '):E[i].kind==='rest'?': rest day':''))}"><i>${acts(E[i]).map(a=>`<b class="${a.status==='part'?'h':'k'}" style="--c:${color(a.sname)}"></b>`).join('')}</i>${fmt(d,{weekday:'short'})}</div>`).join('')}</div>
+ <div class="key">${[...new Set(W.map(e=>e.sname))].map(n=>`<span style="--c:${color(n)}">${esc(n)}</span>`).join('')}</div>
+ <p>You worked on the novel on ${E.filter(e=>acts(e).length).length} of the last 7 days.${bits.length?' You recorded '+esc(bits.join(', '))+'.':''}</p>${av.length?`<p>On average: ${av.join(', ')}.</p>`:''}`}
+function entry(d){const e=day(d),r=[];if(e.kind==='rest')r.push(['Rest day','']);else if(worked(e))r.push([e.sname+(e.status==='part'?' (part of it)':e.kind==='light'?' (lighter day)':''),[facts(e),e.work].filter(Boolean).join('\n')]);
+ for(const x of extras(e))r.push(['Also '+x.sname,[facts(x),x.work].filter(Boolean).join('\n')]);for(const[,q]of RQ)for(const[f,l]of q)if(e[f])r.push([l,e[f]]);if(e.note)r.push(['Note',e.note]);
+ return`<article class="entry"><h3>${long(d)}</h3><dl>${r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><button class="txt" data-go="${d}" aria-label="Change ${long(d)}">Change this day</button></article>`}
+function chart(){const el=$('chart');if(!el)return;const N=series(),w=el.clientWidth,h=280,x0=52,x1=w-20,y0=20,y1=h-34;if(w<50)return;
+ const t=N.map(n=>+dt(n.date)),v=N.map(n=>+n.value),a=Math.min(...t),b=Math.max(...t)||a+1;let lo=Math.min(...v),hi=Math.max(...v);const raw=(hi-lo||hi||1)/3,mag=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo)hi+=st;
+ const X=q=>x0+(q-a)/((b-a)||1)*(x1-x0),Y=q=>y1-(q-lo)/(hi-lo)*(y1-y0);let g='';for(let q=lo;q<=hi+1e-9;q+=st)g+=`<line x1="${x0}" x2="${x1}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${x0-8}" y="${Y(q)+5}" text-anchor="end">${num(q)}</text>`;
+ const pts=t.map((q,i)=>X(q).toFixed(1)+','+Y(v[i]).toFixed(1)),mid=(a+b)/2,L=[[a,'start'],[mid,'middle'],[b,'end']].map(([q,s])=>`<text x="${X(q)}" y="${h-8}" text-anchor="${s}">${short(iso(new Date(q)))}</text>`).join('');
+ el.innerHTML=`<g font-size="14" fill="var(--soft)">${g}${L}</g><polyline points="${pts.join(' ')}" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linejoin="round"/>${t.map((q,i)=>`<circle cx="${X(q)}" cy="${Y(v[i])}" r="5" fill="var(--pink)" stroke="var(--bg)" stroke-width="2"><title>${short(N[i].date)}: ${num(v[i])} words</title></circle>`).join('')}`}
+
+let P='today';const page=()=>P,open_=p=>{P=p;tick();render();scrollTo(0,0)};
+function render(){const p=page(),f=document.activeElement?.id;$('n').innerHTML=Object.entries(PAGES).map(([k,l])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${l}</a>`).join('');
+ $('ttl').textContent=p==='today'?long(C):PAGES[p];if(!ready)return;$('dy').innerHTML=p==='today'||p==='reflect'?`<button id="prev">Earlier day</button><button id="nxt" ${C<T?'':'disabled'}>Later day</button><button id="now" ${C<T?'':'disabled'}>Back to today</button>`:'';
+ const s=plan().sessions[planned()];$('sub').textContent={today:C<T?'You are looking at an earlier day.':s?'Your plan says: '+s.name+'.':'',reflect:long(C),plan:'Change it whenever you need to.',progress:'Total words in the draft.'}[p];
+ $('m').innerHTML=V[p]();if(p==='progress'){chart();const c=$('chart');if(c){ro.disconnect();ro.observe(c)}}if(f&&$(f)&&$('m').contains($(f)))$(f).focus({preventScroll:true})}
+const ro=new ResizeObserver(()=>chart());
+
+const tick=()=>{const n=iso(new Date());if(C===T)C=n;T=n},go=d=>{C=d>T?T:d;render()};
+$('dy').addEventListener('click',ev=>{const i=ev.target.id;if(i==='prev')go(add(C,-1));if(i==='nxt')go(add(C,1));if(i==='now')go(T)});
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();open_(a.getAttribute('href').slice(1))}});
+$('m').addEventListener('input',ev=>{const t=ev.target,d=t.dataset;if(d.f){const v=t.type==='number'?(t.value===''?'':+t.value):t.value;if(['min','count','work','next'].includes(d.f))setWork({[d.f]:v});else setDay({[d.f]:v});if($('wk'))$('wk').innerHTML=week()}
+ else if(d.xf&&d.xf!=='sname')setX(+d.x,{[d.xf]:t.type==='number'?(t.value===''?'':+t.value):t.value});
+ else if(d.p)put('plan',{...plan(),[d.p]:t.value});
+ else if(d.pf)put('plan',{...plan(),sessions:plan().sessions.map(s=>s.id===d.s?{...s,[d.pf]:d.pf==='steps'?t.value.split('\n').map(x=>x.trim()).filter(Boolean):t.value}:s)});
+ else if(t.id==='nv'){draft.v=t.value;hot()}else if(t.id==='nd'){draft.d=t.value;hot()}});
+$('m').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.step!=null){const s=new Set(day(C).steps||[]);t.checked?s.add(t.dataset.step):s.delete(t.dataset.step);setWork({steps:[...s]},1);$('wk').innerHTML=week()}
+ if(t.dataset.xf==='sname'){setX(+t.dataset.x,{...mk(t.value),count:''},1);render()}
+ if(t.dataset.adds)put('plan',{...plan(),sessions:plan().sessions.map(s=>s.id===t.dataset.adds?{...s,adds:t.checked}:s)},1);
+ if(t.id==='swap'){const S=plan().sessions,p=S[planned()],n=p?.name===t.value?p:S.find(s=>s.name===t.value);setWork({sid:n.id,sname:n.name,countLabel:n.count||'',steps:[],count:''},1);render()}});
+$('m').addEventListener('toggle',ev=>{const i=ev.target.dataset?.id;if(i)ev.target.open?open.add(i):open.delete(i)},true);
+$('m').addEventListener('click',async ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset,e=day(C);
+ if(d.five){const n=+d.n;setDay({[d.five]:e[d.five]===n?null:n},1);render()}
+ else if(d.kind){setWork({kind:d.kind},1);render()}
+ else if(d.status){setWork({status:e.status===d.status?null:d.status},1);render()}
+ else if(t.id==='addX'){const x=e.extra||[],used=[current().name,...x.map(a=>a.sname)];setDay({extra:[...x,mk(names().find(n=>!used.includes(n))||names()[0])]},1);render();$('xn'+x.length)?.focus()}
+ else if(d.xr){const id='day-'+C,old=docs[id];setDay({extra:e.extra.filter((_,i)=>i!==+d.xr)},1);render();say('Removed.',()=>{put(id,old,1);render()})}
+ else if(d.go){C=d.go;if(page()==='today')render();else open_('today')}
+ else if(t.id==='older'){shown+=14;render()}
+ else if(t.id==='addS'){const id='s'+Date.now().toString(36);open.add(id);put('plan',{...plan(),sessions:[...plan().sessions,{id,name:'New day',desc:'',light:'',count:'',steps:[]}]},1);render();$('name-'+id)?.select()}
+ else if(d.mv){const S=[...plan().sessions],i=S.findIndex(s=>s.id===d.id),j=i+ +d.mv;[S[i],S[j]]=[S[j],S[i]];put('plan',{...plan(),sessions:S},1);render()}
+ else if(d.rm){const old=plan();put('plan',{...old,sessions:old.sessions.filter(s=>s.id!==d.rm)},1);render();setTimeout(()=>say('Removed from the plan.',()=>{put('plan',old,1);render()}),50)}
+ else if(d.dn){const o=docs[d.dn];put(d.dn,null,1);render();say('Removed.',()=>{put(d.dn,o,1);render()})}
+ else if(t.id==='addN'){const v=$('nv').value,q=$('nd').value;if(v===''||!q){say('Please enter a number first.');return}put('num-'+Date.now().toString(36),{date:q,value:+v,base:dayAdds(q)},1);draft={v:'',d:''};hot();render()}
+ else if(t.id==='dl'){try{await dl.save({filename:'one-day-at-a-time-'+T+'.txt',data:text()})}catch{say('The file was not saved.')}}});
+function text(){const p=plan();return['SOMETHING I DO','','My goal',p.goal,'','My plan',...p.sessions.map((s,i)=>`${i+1}. ${s.name}: ${s.desc}${s.steps.length?'\n   - '+s.steps.join('\n   - '):''}${s.light?'\n   Lighter day: '+s.light:''}`),'',p.notes?'Notes\n'+p.notes+'\n':'','Total words in the draft',...series().map(n=>n.date+': '+num(n.value)),'','Entries',...days().map(d=>{const e=day(d),r=['',long(d)+', '+d.slice(0,4)];if(e.kind==='rest')r.push('Rest day');else if(worked(e))r.push(e.sname+(e.status==='part'?' (part of it)':'')+(e.kind==='light'?' (lighter day)':''),facts(e));
+ for(const x of extras(e))r.push('Also '+x.sname,facts(x),x.work||'',x.next?'Where to start next time: '+x.next:'');for(const[f,l]of[['work','What I worked on'],['next','Where to start next time'],['mood','Mood'],['energy','Energy'],['sleep','Hours of sleep'],['note','Note'],...RQ[0][1],...RQ[1][1]])if(has(e[f]))r.push(l.replace(/\?$/,'?')+(l.endsWith('?')?' ':': ')+e[f]);if(e.steps?.length)r.push('Ticked off: '+e.steps.join('; '));return r.filter((x,i)=>i===0||x).join('\n')})].join('\n')}
+const hot=()=>{};
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&$('m').contains(document.activeElement);
+const roll=()=>{if(T!==iso(new Date())&&!typing()){tick();render()}};setInterval(roll,30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const k of dirty.keys())flush(k);else roll()});
+/* The example's entries. Each one is dated by how many days ago it happened, so the example always looks current. */
+const WR={name:'Write',desc:'Write the next scene. It can be rough.',light:'Write for 15 minutes, even if it is only a few lines.',count:'Words written',adds:true,steps:['Read the last page I wrote','Write the next scene']};
+const SESSIONS=[
+ {id:'think',name:'Think',desc:'Work out what happens next in the story. No writing is needed today.',light:'Take a short walk and think about one scene.',count:'',steps:['Pick one question about the story','Go for a walk or sit with the notebook','Write down whatever came out of it']},
+ {id:'write1',...WR},
+ {id:'char',name:'Characters',desc:'Spend time with one character and find out something new about them.',light:'Write five lines that one character would say.',count:'',steps:['Choose one character','Write a page in their voice','Add what I learned to the character notes']},
+ {id:'write2',...WR},
+ {id:'edit',name:'Edit',desc:'Go back over one finished chapter with a pencil.',light:'Fix one page.',count:'Pages edited',steps:['Read the chapter aloud','Mark what is slow or unclear','Make the changes']},
+ {id:'write3',...WR},
+ {id:'read',name:'Read and research',desc:'Read a novel I admire, or look up something the story needs.',light:'Read ten pages of anything.',count:'',steps:['Read for half an hour','Note one thing I could use']}];
+const ENTRIES=[
+ {ago:28,sid:'think',min:50,mood:3,energy:3,sleep:7,work:'Decided that Ines finds the logbook in chapter 9, not chapter 7.'},
+ {ago:27,sid:'write1',count:640,min:60,mood:4,energy:3,sleep:6.5,score:4,thankful:'A quiet house after eight.',want:'To get to the logbook scene soon.',work:'Ines rows out to the old landing.',next:'She has just seen the light in the ferry house.'},
+ {ago:25,sid:'char',min:45,mood:3,energy:2,sleep:6,work:'Tomas, the ferryman. He counts things when he is nervous.'},
+ {ago:24,sid:'write2',count:810,min:65,mood:4,energy:4,sleep:7.5,score:4,thankful:'My sister read chapter 3 and asked what happens next.',bother:'The middle of the book feels far away.',work:'The light in the ferry house, and the first talk with Tomas.',next:'Tomas offers her tea and lies about the date.'},
+ {ago:23,sid:'edit',count:9,min:55,mood:3,energy:3,sleep:7,work:'Chapter 2. Cut the long description of the harbor.'},
+ {ago:21,sid:'write3',count:280,min:30,mood:2,energy:2,sleep:5.5,score:2,status:'part',bother:'A long week at work.',work:'Started the tea scene and got tired.',next:'Finish the tea scene.'},
+ {ago:20,sid:'read',min:40,mood:3,energy:3,sleep:7.5,work:'Read about how salt was carried before the railways.'},
+ {ago:19,sid:'think',min:35,mood:4,energy:3,sleep:7,score:3,want:'To choose one answer and stop going back and forth.',work:'Why does Tomas stay on the island? I have two possible answers.'},
+ {ago:18,sid:'write1',count:930,min:70,mood:5,energy:4,sleep:7.5,score:5,thankful:'An hour when the words came easily.',work:'Finished the tea scene. Tomas lies badly and I enjoyed it.',next:'Ines walks home and notices the boat is wet.'},
+ {ago:17,kind:'rest',mood:3,energy:2,sleep:6,note:'Dinner with friends.'},
+ {ago:16,sid:'char',min:45,mood:4,energy:3,sleep:7,work:'Ines’s mother. She was a better sailor than her father.'},
+ {ago:14,sid:'write2',count:720,min:60,mood:3,energy:3,sleep:6.5,score:3,willdo:'Write until the boat is found.',work:'Ines walks home and notices the wet boat.',next:'The logbook, chapter 9.'},
+ {ago:13,sid:'edit',count:11,min:50,mood:4,energy:4,sleep:7,work:'Chapter 3. Fixed the timeline of the storm.'},
+ {ago:12,sid:'write3',count:1050,min:75,mood:5,energy:4,sleep:8,score:5,thankful:'Getting to the scene I have been thinking about since spring.',work:'The logbook, first half.',next:'She turns to the page with her mother’s name.'},
+ {ago:10,sid:'read',min:30,mood:3,energy:2,sleep:6,work:'Read forty pages of a novel set on a lighthouse.'},
+ {ago:9,sid:'think',kind:'light',min:15,mood:2,energy:2,sleep:5,score:2,bother:'I am worried that the second half is weak.',work:'Thought about chapter 10 on the train.'},
+ {ago:8,sid:'write1',count:680,min:60,mood:3,energy:3,sleep:7,score:3,work:'The logbook, second half.',next:'Ines hides the book. Who sees her?'},
+ {ago:6,sid:'char',min:40,mood:4,energy:3,sleep:7.5,work:'The neighbor, Mrs. Abel. She sees everything and says very little.'},
+ {ago:5,sid:'write2',count:590,min:55,mood:4,energy:4,sleep:7,score:4,thankful:'A free afternoon.',work:'Ines hides the logbook under the salt sacks.',next:'Mrs. Abel is standing at the fence.'},
+ {ago:4,sid:'edit',count:4,min:25,mood:3,energy:3,sleep:6.5,status:'part',work:'Half of chapter 4.',next:'Pick up at page 47.'},
+ {ago:2,kind:'rest',mood:4,energy:3,sleep:8.5,score:5,note:'Family all day. No writing, and that is fine.',thankful:'Everyone at one table.'},
+ {ago:1,sid:'write3',kind:'light',count:310,min:20,mood:4,energy:3,sleep:7.5,score:4,work:'A few lines about Mrs. Abel at the fence.',next:'She asks Ines what is in the sacks.'},
+ {ago:0,sid:'read',mood:4,energy:3,sleep:7,steps:[],status:null,thankful:'A slow morning and good coffee.',want:'To stop worrying about whether the second half works.',willdo:'Read for half an hour after lunch.'}];
+docs.plan={goal:'Finish the first draft of my novel, The Salt Ferry. I think it will be about 80,000 words. I would like to have it done in six months.',notes:'I have a full-time job, so most days I get about an hour in the evening. Three of the seven days are for writing new pages.',sessions:SESSIONS};
+let turn=0;
+for(const {ago,...e} of ENTRIES){const s=SESSIONS.find(x=>x.id===e.sid),next=SESSIONS[turn%7],date=add(T,-ago),kind=e.kind||'normal';
+ docs['day-'+date]={kind,status:'done',psid:next.id,pidx:turn%7,date,steps:s&&kind==='normal'?s.steps.slice(0,e.status==='part'?1:9):[],...(s?{sname:s.name,countLabel:s.count}:{status:null}),...e};
+ if(s)turn++}
+docs['num-start']={date:add(T,-28),value:18240};
+ready=true;render();
+}
+</script></body></html>
