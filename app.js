@@ -44,18 +44,41 @@ for(const el of document.querySelectorAll('[data-tour]')){
 
 /* Weekly posts have a number n. Other posts have an id and a corner label instead, and the name of their series as a label. */
 const slug=e=>e.id||'week-'+e.n,label=e=>e.n?'Week '+e.n:e.label;
-const link=(w,t)=>w?`<a href="#${slug(w)}">${t(label(w))}</a>`:'<span></span>';
+/* On the site, each post has its own address, such as imscidad.com/week-14, so that a shared link shows that post's picture.
+   In a private preview there are no such pages, and posts open in place. */
+const live=/^(www\.)?imscidad\.com$|^localhost$/.test(location.hostname),url=e=>(live?'':'#')+slug(e);
+const link=(w,t)=>w?`<a href="${url(w)}">${t(label(w))}</a>`:'<span></span>';
 const face=e=>`${e.art}<div><span>${label(e)}</span><span>${e.corner||(e.w?e.w+' lb':'no weigh-in')}</span></div><b>${e.sym}</b><strong>${e.name}</strong><span>${e.dates}</span>`;
 const paras=a=>a.map(t=>`<p>${t}</p>`).join('');
 
 $('#me').innerHTML=$('#me2').innerHTML=ted(true);
-$('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="#${slug(e)}">${face(e)}</a></li>`).join('');
+/* "new element" in the text has the color of the latest box, and goes to it. */
+$('.new').style.background=WEEKS[0].c;
+$('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="${url(e)}">${face(e)}</a></li>`).join('');
 
 /* Steps as bands on a gel. A null day leaves an empty lane. */
 const gel=s=>{
   const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],y=v=>`top:${v*6}%`;
   return `<div class="gel" role="img" aria-label="Thousands of steps per day: ${days.map((d,i)=>d+' '+(s[i]??'not logged')).join(', ')}"><b></b>${days.map(d=>`<b>${d}</b>`).join('')}<div class="lane lad">${[4,8,12].map(v=>`<i style="${y(v)}"></i><span style="${y(v)}">${v}k</span>`).join('')}</div>${s.map(v=>`<div class="lane">${v==null?'':`<i style="${y(v)}"></i><span style="${y(v)}">${v}k</span>`}</div>`).join('')}</div>`;
 };
+
+/* Weight from the first weigh-in to the latest one, for the top of the updates page. */
+{
+  const el=$('#trend'),P=WEIGHTS,[d0,w0]=P[0],[d1,w1]=P.at(-1),lo=Math.min(...P.map(p=>p[1])),days=d=>(new Date(d)-new Date(d0))/864e5;
+  const date=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  let on=P.length-1;
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+    const X=d=>9+days(d)/days(d1)*(W-18),Y=v=>12+(w0-v)/(w0-lo||1)*(H-24);
+    $('#now').innerHTML=`<div><b>${w0} lb</b>${date(d0)}</div><div><b>${P[on][1]} lb</b>${date(P[on][0])}</div>`;
+    el.innerHTML=`<path d="M${P.map(([d,v])=>X(d)+' '+Y(v)).join('L')}"/>${P.map(([d,v],i)=>`<circle cx="${X(d)}" cy="${Y(v)}" r="${i===on||!i?8:5}"/>`).join('')}`;
+  };
+  el.setAttribute('aria-label',`Line chart of his weight, from ${w0} pounds on ${date(d0)} to ${w1} pounds on ${date(d1)}`);
+  /* Pointing at the line shows that weigh-in. */
+  el.addEventListener('pointermove',ev=>{const r=el.getBoundingClientRect(),t=(ev.clientX-r.left-9)/(r.width-18)*days(d1);on=P.reduce((b,p,i)=>Math.abs(days(p[0])-t)<Math.abs(days(P[b][0])-t)?i:b,0);draw()});
+  el.addEventListener('pointerleave',()=>{on=P.length-1;draw()});
+  new ResizeObserver(draw).observe(el);
+}
 
 /* Weight as a thin helix across the page, with hand-written notes pointing at days. */
 let strip=null;
@@ -106,7 +129,6 @@ const post=e=>{
   const i=WEEKS.indexOf(e);
   strip=e.strip?{points:WEIGHTS.filter(p=>p[0]<=e.end),notes:e.strip.notes}:null;
   $('#v-week').innerHTML=`<main tabindex="-1">
-    <nav><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a></nav>
     <div class="hero"><div class="box" style="background:${e.c}">${face(e)}</div><div><h1>${e.title}</h1>${paras(e.intro)}${change(e)}</div></div>
   </main>
   <div class="sheet"><main>${(e.order||['story','parts']).map(k=>blocks[k](e)).join('')}</main></div>
@@ -134,9 +156,10 @@ mail($('#letter'),'A letter for Dr. Ted Therm','A concerned observer',{wait:'Pip
 mail($('#tell'),'A letter for imscidad','Someone who did not leave a name',{wait:'Sending…',done:'Thank you. Your message was sent.'});
 
 const TITLES={'something-i-do':'Something I Do','dear-ted':'Write to Dr. Therm','make-your-own':'Make your own','let-me-know':'Let me know',novel:'An example: writing a novel'};
-/* The updates page used to be #odaat, so old links still open it. */
+/* The updates page used to be #odaat, and posts used to be #week-13 and so on. Old links still open them. */
 const show=first=>{
-  const a=location.hash.slice(1),h=a==='odaat'?'something-i-do':a,e=WEEKS.find(w=>slug(w)===h),v=e?'week':TITLES[h]?h:'home';
+  const a=location.hash.slice(1)||document.documentElement.dataset.post||'',h=a==='odaat'?'something-i-do':a,e=WEEKS.find(w=>slug(w)===h),v=e?'week':TITLES[h]?h:'home';
+  if(e&&live&&location.hash)return location.replace('/'+h);
   if(e)post(e);
   for(const k of['home','week',...Object.keys(TITLES)])$('#v-'+k).hidden=k!==v;
   document.title=e||TITLES[v]?(e?e.title:TITLES[v])+' · imscidad':'imscidad';
@@ -144,7 +167,13 @@ const show=first=>{
   $('#v-novel iframe')?.remove();
   if(v==='novel')$('#v-novel').insertAdjacentHTML('beforeend','<iframe src="novel.html" title="An example: writing a novel"></iframe>');
   $('.copy').hidden=v==='novel';
+  /* The line of links stays at the top of every page except the home page, with the current section highlighted. */
+  $('#nav').hidden=v==='home';
+  const at={week:'something-i-do','dear-ted':'something-i-do','let-me-know':'make-your-own',novel:'make-your-own'}[v]||v;
+  for(const l of $('#nav').children)l.toggleAttribute('data-on',l.hash==='#'+at);
   if(first!==true){scrollTo(0,0);const m=$('#v-'+v);(m.matches('main')?m:m.querySelector('main')).focus({preventScroll:true})}
 };
+const lift=()=>$('#nav').toggleAttribute('data-lift',scrollY>8);
+addEventListener('scroll',lift,{passive:true});lift();
 addEventListener('hashchange',show);show(true);
 }

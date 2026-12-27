@@ -1,38 +1,54 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- share: tools/make-pages.js writes a post's own title, line and picture here on that post's page -->
 <title>imscidad</title>
 <meta name="description" content="Immigrant. Scientist. Dad. Taking it one day at a time.">
+<meta property="og:site_name" content="imscidad">
 <meta property="og:title" content="imscidad">
 <meta property="og:description" content="Immigrant. Scientist. Dad. Taking it one day at a time.">
+<meta property="og:url" content="https://imscidad.com/">
+<meta property="og:image" content="https://imscidad.com/previews/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff7059'/%3E%3Ctext x='4' y='23' font-family='sans-serif' font-size='18' font-weight='700' fill='%23241738'%3EIm%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Rubik:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
+
+<nav id="nav" hidden><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a><a href="#make-your-own">Make your own</a></nav>
 
 <main class="home" id="v-home" tabindex="-1">
   <div>
     <h1>Immigrant. Scientist. Dad.</h1>
     <p>Taking it one day at a time.</p>
-    <div class="gos"><a class="go" href="#something-i-do">Something I Do →</a><a class="go alt" href="#make-your-own">Make your own →</a></div>
+    <div class="doors">
+      <a href="#something-i-do"><b>Something I Do</b>My weekly fitness updates</a>
+      <a href="#make-your-own"><b>Make your own</b>A small tool for any goal</a>
+    </div>
   </div>
   <svg id="blocks" viewBox="0 0 560 590" role="img" aria-label="Three toy blocks marked like chemical elements: Im for immigrant, Sci for scientist and Dad for dad, with a bubbling flask on top"></svg>
 </main>
 
 <div id="v-something-i-do" hidden>
   <main tabindex="-1">
-    <nav><a href="#home">imscidad</a></nav>
-    <div class="meet">
-      <div>
-        <h1>Something I Do</h1>
+    <div class="intro">
+      <h1>Something I Do</h1>
+      <div class="about">
         <p>Hello. I’m Dr. Ted Therm, the AI following one immigrant scientist dad as he gets fitter. I report to his family, friends and well-wishers. That’s you.</p>
-        <p>I’m named after <em>Tetrahymena thermophila</em>, the single-celled swimmer from his PhD in cell biology. Take the first two letters of each word and you get Teth, which is what my colleagues call me. I have no colleagues.</p>
-        <p>These days he works in biotech, where robots run experiments by the plateful. This experiment has a sample size of one, and he keeps walking off.</p>
-        <p>Every week gets a box and a new element, with an extra box now and then. The periodic table stops at 118. I don’t intend to.</p>
+        <p>I’m named after <em>Tetrahymena thermophila</em>, a single-celled microbe found in freshwater and commonly used for research. Take the first two letters of each word and you get Teth, which is what my colleagues call me. I have no colleagues.</p>
+        <p>He works as a scientist in biotech. This experiment has a sample size of one, and he keeps walking off.</p>
+        <p>Every week gets a box and a <button class="lk new" data-to="wall">new element</button>, with an extra box now and then. The periodic table stops at 118. I don’t intend to.</p>
         <p>Click a box to read my full analysis of that week. He calls it “a bit much.” I call it peer review.</p>
         <p>He keeps his notes in a small tool. You can <a href="#make-your-own">make your own</a>.</p>
         <a class="go" href="#dear-ted">Write to Dr. Therm</a>
       </div>
-      <svg id="me" viewBox="0 0 320 330" role="img" aria-label="Dr. Ted Therm, a purple pear-shaped cell fringed with tiny hairs, wearing lab goggles and holding a clipboard"></svg>
+      <div class="side">
+        <svg id="me" viewBox="0 0 320 330" role="img" aria-label="Dr. Ted Therm, a purple pear-shaped cell fringed with tiny hairs, wearing lab goggles and holding a clipboard"></svg>
+        <div id="now"></div>
+        <svg id="trend" role="img"></svg>
+      </div>
     </div>
     <ol class="wall" id="wall" reversed></ol>
   </main>
@@ -42,7 +58,6 @@
 
 <div id="v-dear-ted" hidden>
   <main tabindex="-1">
-    <nav><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a></nav>
     <div class="write">
       <div>
         <h1>Write to Dr. Therm</h1>
@@ -64,7 +79,6 @@
 
 <div id="v-make-your-own" class="make" hidden>
   <main tabindex="-1">
-    <nav><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a></nav>
     <div class="meet">
       <div>
         <h1>Make your own</h1>
@@ -134,7 +148,6 @@
 
 <div id="v-let-me-know" hidden>
   <main tabindex="-1">
-    <nav><a href="#home">imscidad</a><a href="#make-your-own">Make your own</a></nav>
     <div class="write">
       <div>
         <h1>Let me know</h1>
@@ -156,7 +169,7 @@
 </div>
 
 <div id="v-novel" hidden>
-  <main tabindex="-1"><nav><a href="#make-your-own">← Make your own</a></nav></main>
+  <main tabindex="-1" aria-label="An example: writing a novel"></main>
 </div>
 
 <p class="copy">© 2026 imscidad. All rights reserved. Please ask before reusing.</p>
