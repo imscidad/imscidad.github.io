@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Rubik:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 
-<nav id="nav" hidden><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a><a href="#make-your-own">Make your own</a></nav>
+<nav id="nav" hidden><a href="#home">imscidad</a><a href="#something-i-do">Something I Do</a><a href="#make-your-own">Make your own</a><a href="#adventures-of-bodhi" aria-label="Adventures of Bodhi"><span>Adventures of&nbsp;</span>Bodhi</a></nav>
 
 <main class="home" id="v-home" hidden tabindex="-1">
   <div>
@@ -27,6 +27,7 @@
     <div class="doors">
       <a href="#something-i-do"><b>Something I Do</b>My weekly fitness updates</a>
       <a href="#make-your-own"><b>Make your own</b>A small tool for any goal</a>
+      <a href="#adventures-of-bodhi"><b>Adventures of Bodhi</b>Science stories for small children</a>
     </div>
   </div>
   <svg id="blocks" viewBox="0 0 560 590" role="img" aria-label="Three toy blocks marked like chemical elements: Im for immigrant, Sci for scientist and Dad for dad, with a bubbling flask on top"></svg>
@@ -169,8 +170,50 @@
   </main>
 </div>
 
-<div id="v-novel" hidden>
+<div id="v-novel" class="frame" hidden>
   <main tabindex="-1" aria-label="An example: writing a novel"></main>
+</div>
+
+<div id="v-adventures-of-bodhi" hidden>
+  <main tabindex="-1">
+    <div class="intro">
+      <h1>Adventures of Bodhi</h1>
+      <div class="about">
+        <p>Bodhi is a little boy who asks a lot of questions. His dog, Hildi, goes everywhere with him. Mommy and Dadda help them find the answers.</p>
+        <p>You may know Dr. Ted Therm from my <a href="#something-i-do">weekly updates</a>. He is in these stories too.</p>
+        <p>These are science stories for small children to read with a grown-up. The last two pages of each book say what is real and what is pretend, and give you something to try together.</p>
+        <p>Click a book to open it. Click the right side of the book to turn the page and the left side to go back. On a phone, you can also swipe.</p>
+        <a class="go" href="#write-to-bodhi">Write to Bodhi</a>
+      </div>
+      <div class="side"><img class="friends" src="books/friends.png" width="720" height="760" alt="Bodhi waving, with Hildi the dog beside him and Dr. Ted Therm above them"></div>
+    </div>
+    <ol class="shelf" id="shelf" reversed></ol>
+  </main>
+</div>
+
+<div id="v-write-to-bodhi" hidden>
+  <main tabindex="-1">
+    <div class="write">
+      <div>
+        <h1>Write to Bodhi</h1>
+        <p>You can ask Bodhi a question, tell him what you found, or say what the next story should be about. A grown-up can help you type.</p>
+        <img class="friends" src="books/friends.png" width="720" height="760" loading="lazy" alt="">
+      </div>
+      <form id="kids" class="letter">
+        <label class="dear" for="kmsg">Dear Bodhi,</label>
+        <textarea id="kmsg" name="message" rows="7" maxlength="2000" required></textarea>
+        <label for="kfrom">From (first name only, please)</label>
+        <input id="kfrom" name="name" maxlength="40" autocomplete="off">
+        <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="go">Send to Bodhi</button>
+        <p class="note" role="status">Letters go to Dadda’s email first. Please don’t include an address, a phone number or a school.</p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<div id="v-book" class="frame" hidden>
+  <main tabindex="-1" aria-label="A picture book"></main>
 </div>
 
 <p class="copy">© 2026 imscidad. All rights reserved. Please ask before reusing.</p>
@@ -178,5 +221,6 @@
 <script src="draw.js"></script>
 <script src="weeks.js"></script>
 <script src="make.js"></script>
+<script src="books.js"></script>
 <script src="app.js"></script>
 </body></html>

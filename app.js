@@ -56,6 +56,8 @@ $('#me').innerHTML=$('#me2').innerHTML=ted(true);
 $('.new').style.background=WEEKS[0].c;
 $('#wall').innerHTML=WEEKS.map(e=>`<li><a class="box" style="background:${e.c}" href="${url(e)}">${face(e)}</a></li>`).join('');
 
+$('#shelf').innerHTML=BOOKS.map(b=>`<li><a class="box" style="background:${b.c}" href="${url(b)}"><img src="books/${b.id}.jpg" width="480" height="600" alt=""><div><span>Book ${b.n}</span><strong>${b.title}</strong><p>${b.intro[0]}</p><span>${b.date}</span></div></a></li>`).join('');
+
 /* Steps as bands on a gel. A null day leaves an empty lane. */
 const gel=s=>{
   const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],y=v=>`top:${v*6}%`;
@@ -154,22 +156,24 @@ const mail=(form,subject,nobody,say)=>form.addEventListener('submit',async ev=>{
 });
 mail($('#letter'),'A letter for Dr. Ted Therm','A concerned observer',{wait:'Pipetting…',done:'Received. It’s in the freezer at −80 °C, where I keep everything important.'});
 mail($('#tell'),'A letter for imscidad','Someone who did not leave a name',{wait:'Sending…',done:'Thank you. Your message was sent.'});
+mail($('#kids'),'A letter for Bodhi','A friend',{wait:'Sending…',done:'Thank you! Your letter is on its way to Bodhi.'});
 
-const TITLES={'something-i-do':'Something I Do','dear-ted':'Write to Dr. Therm','make-your-own':'Make your own','let-me-know':'Let me know',novel:'An example: writing a novel'};
+const TITLES={'something-i-do':'Something I Do','dear-ted':'Write to Dr. Therm','make-your-own':'Make your own','let-me-know':'Let me know',novel:'An example: writing a novel','adventures-of-bodhi':'Adventures of Bodhi','write-to-bodhi':'Write to Bodhi'};
 /* The updates page used to be #odaat, and posts used to be #week-13 and so on. Old links still open them. */
 const show=first=>{
-  const a=location.hash.slice(1)||document.documentElement.dataset.post||'',h=a==='odaat'?'something-i-do':a,e=WEEKS.find(w=>slug(w)===h),v=e?'week':TITLES[h]?h:'home';
-  if(e&&live&&location.hash)return location.replace('/'+h);
+  const a=location.hash.slice(1)||document.documentElement.dataset.post||'',h=a==='odaat'?'something-i-do':a,e=WEEKS.find(w=>slug(w)===h),b=BOOKS.find(b=>b.id===h),v=e?'week':b?'book':TITLES[h]?h:'home';
+  if((e||b)&&live&&location.hash)return location.replace('/'+h);
   if(e)post(e);
-  for(const k of['home','week',...Object.keys(TITLES)])$('#v-'+k).hidden=k!==v;
-  document.title=e||TITLES[v]?(e?e.title:TITLES[v])+' · imscidad':'imscidad';
-  /* The example loads when it is opened, and starts over each time. */
-  $('#v-novel iframe')?.remove();
+  for(const k of['home','week','book',...Object.keys(TITLES)])$('#v-'+k).hidden=k!==v;
+  document.title=e||b||TITLES[v]?((e||b)?.title||TITLES[v])+' · imscidad':'imscidad';
+  /* The example and the picture books load when they are opened, and start over each time. */
+  for(const f of document.querySelectorAll('.frame iframe'))f.remove();
   if(v==='novel')$('#v-novel').insertAdjacentHTML('beforeend','<iframe src="novel.html" title="An example: writing a novel"></iframe>');
-  $('.copy').hidden=v==='novel';
+  if(b)$('#v-book').insertAdjacentHTML('beforeend',`<iframe src="books/${b.id}.html" title="${b.title}"></iframe>`);
+  $('.copy').hidden=v==='novel'||v==='book';
   /* The line of links stays at the top of every page except the home page, with the current section highlighted. */
   $('#nav').hidden=v==='home';
-  const at={week:'something-i-do','dear-ted':'something-i-do','let-me-know':'make-your-own',novel:'make-your-own'}[v]||v;
+  const at={week:'something-i-do','dear-ted':'something-i-do','let-me-know':'make-your-own',novel:'make-your-own',book:'adventures-of-bodhi','write-to-bodhi':'adventures-of-bodhi'}[v]||v;
   for(const l of $('#nav').children)l.toggleAttribute('data-on',l.hash==='#'+at);
   if(first!==true){scrollTo(0,0);const m=$('#v-'+v);(m.matches('main')?m:m.querySelector('main')).focus({preventScroll:true})}
 };
