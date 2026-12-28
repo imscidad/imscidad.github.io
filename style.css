@@ -119,10 +119,10 @@ footer .go{margin-top:20px;font-size:17px}
 .tell{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:20px 24px;border-radius:12px;background:var(--paper);box-shadow:0 8px 0 var(--shade)}.tell .go{margin:0}.letter label:not(.dear){margin-top:18px}.letter .go{display:flex}
 .lk{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .new{padding:3px 8px;border-radius:7px;color:var(--dark);font-weight:500}
-/* "Adventures of Bodhi": the picture books as boxes, each with its cover. */
-.shelf{list-style:none;padding:0 0 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px 20px}
-.shelf .box{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}.shelf img{display:block;width:100%;height:auto;border-radius:4px 10px 10px 4px}
-.shelf .box div{display:block;font-weight:400}.shelf strong{display:block;font-size:28px;margin:6px 0 10px}.shelf p{font-size:17px;line-height:1.45;margin-bottom:12px}
+/* "Adventures of Bodhi": the picture books as boxes, side by side from left to right, each with its cover on top. */
+.shelf{list-style:none;padding:0 0 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 8px),240px),1fr));gap:24px 16px}
+.shelf .box{min-height:0;padding:clamp(12px,2vw,18px)}.shelf img{display:block;width:100%;height:auto;border-radius:4px 10px 10px 4px}
+.shelf .box div{flex:1;flex-direction:column;justify-content:flex-start;font-weight:400;margin-top:14px}.shelf strong{font-size:clamp(20px,2.4vw,26px);margin:4px 0 8px}.shelf p{font-size:17px;line-height:1.45;margin-bottom:12px}.shelf p+span{margin-top:auto}
 .friends{display:block;width:min(100%,380px);height:auto;margin:auto}.write .friends{max-width:260px;margin:16px 0 0}
 @media(max-width:860px){.side .friends{width:220px}}@media(max-width:760px){.write .friends{display:none}}
 @media(max-width:640px){nav span{display:none}nav{font-size:clamp(12px,3.4vw,17px);--pad:clamp(4px,1.4vw,14px);overflow-x:auto}nav a{flex:none}}
